@@ -33,7 +33,7 @@ ALL_IDS = {}
 if len(sys.argv) > 1:
     src = open(sys.argv[1]).read()
     for nm, const, i in re.findall(r'/\*\*\s*\n\s*\*\s*(.+?)\s*\n\s*\*/\s*\n\s*public static final int (\w+) = (\d+);', src):
-        if not const.startswith(("CERT_", "PLACEHOLDER_")):
+        if not const.startswith(("CERT_", "PLACEHOLDER_", "FAKE_")):
             ALL_IDS.setdefault(nm.lower(), int(i))
 else:
     ALL_IDS = json.load(open(IDS_FILE))

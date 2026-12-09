@@ -5447,7 +5447,7 @@
    "Valuable drop:"
   ],
   "amount": 1,
-  "iconItemId": 617
+  "iconItemId": 995
  },
  {
   "id": "get-3-valuable-drops-over-your-threshold",
@@ -5458,7 +5458,7 @@
    "Valuable drop:"
   ],
   "amount": 3,
-  "iconItemId": 617
+  "iconItemId": 995
  },
  {
   "id": "die-to-a-boss-we-ve-all-been-there",
