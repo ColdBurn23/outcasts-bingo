@@ -128,7 +128,7 @@ class ClanBingoPanel extends PluginPanel
 		super(false);
 		this.popout = popout;
 		this.contentWidth = popout ? POPOUT_WIDTH : PANEL_WIDTH - 10;
-		this.textWidth = contentWidth - 64;
+		this.textWidth = contentWidth - 34;
 		this.plugin = plugin;
 		this.library = library;
 		this.itemManager = itemManager;
@@ -543,7 +543,7 @@ class ClanBingoPanel extends PluginPanel
 		row.add(icon, BorderLayout.WEST);
 		JPanel right = new JPanel(new BorderLayout(0, 2));
 		right.setOpaque(false);
-		JLabel name = new JLabel(wrap(esc((sq.getIndex() + 1) + ". " + sq.getTask().getName()), textWidth - 24));
+		JLabel name = new JLabel(wrap(esc((sq.getIndex() + 1) + ". " + sq.getTask().getName()), textWidth - 34));
 		name.setForeground(sq.isCompleted() ? DONE_EDGE : Color.WHITE);
 		right.add(name, BorderLayout.NORTH);
 		JProgressBar bar = new JProgressBar(0, 100);
@@ -1449,7 +1449,7 @@ class ClanBingoPanel extends PluginPanel
 	/** HTML text that wraps onto more lines instead of running past px pixels. */
 	private static String wrap(String s, int px)
 	{
-		return "<html><div style='width:" + px + "px'>" + s + "</div></html>";
+		return "<html><div style='width:" + Math.round(px / 1.3f) + "px'>" + s + "</div></html>";
 	}
 
 	private static String esc(String s)
