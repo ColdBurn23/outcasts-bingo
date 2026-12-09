@@ -112,6 +112,9 @@ public class ClanBingoPlugin extends Plugin
 	private ProgressTracker tracker;
 	private LiveClient liveClient;
 	private ClanBingoPanel panel;
+	/** The big resizable board window, when open. */
+	private javax.swing.JFrame popoutFrame;
+	private ClanBingoPanel popoutPanel;
 	private NavigationButton navButton;
 	private ScheduledExecutorService syncExecutor;
 
@@ -171,7 +174,7 @@ public class ClanBingoPlugin extends Plugin
 		liveClient = new LiveClient(okHttpClient, gson);
 		load();
 
-		panel = new ClanBingoPanel(this, library, itemManager, skillIconManager);
+		panel = new ClanBingoPanel(this, library, itemManager, skillIconManager, false);
 		BufferedImage icon = ImageUtil.loadImageResource(getClass(), "icon.png");
 		navButton = NavigationButton.builder()
 			.tooltip("OSRS Outcasts Bingo")
@@ -201,6 +204,7 @@ public class ClanBingoPlugin extends Plugin
 		clientToolbar.removeNavigation(navButton);
 		navButton = null;
 		panel = null;
+		SwingUtilities.invokeLater(this::closePopout);
 		lastXp.clear();
 		playerName = null;
 	}
@@ -1388,10 +1392,52 @@ public class ClanBingoPlugin extends Plugin
 		return sb.toString();
 	}
 
+	/** Opens the board in its own big window you can resize and move (Swing thread). */
+	void openPopout()
+	{
+		if (popoutFrame != null)
+		{
+			popoutFrame.toFront();
+			return;
+		}
+		popoutPanel = new ClanBingoPanel(this, library, itemManager, skillIconManager, true);
+		popoutFrame = new javax.swing.JFrame("OSRS Outcasts Bingo");
+		popoutFrame.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+		popoutFrame.setIconImage(ImageUtil.loadImageResource(getClass(), "icon.png"));
+		popoutFrame.add(popoutPanel);
+		popoutFrame.addWindowListener(new java.awt.event.WindowAdapter()
+		{
+			@Override
+			public void windowClosed(java.awt.event.WindowEvent e)
+			{
+				popoutFrame = null;
+				popoutPanel = null;
+			}
+		});
+		popoutPanel.render(view());
+		popoutFrame.pack();
+		popoutFrame.setLocationRelativeTo(panel);
+		popoutFrame.setVisible(true);
+	}
+
+	private void closePopout()
+	{
+		if (popoutFrame != null)
+		{
+			popoutFrame.dispose();
+			popoutFrame = null;
+			popoutPanel = null;
+		}
+	}
+
 	private void refresh()
 	{
 		SwingUtilities.invokeLater(() ->
 		{
+			if (popoutPanel != null)
+			{
+				popoutPanel.render(view());
+			}
 			if (panel != null)
 			{
 				panel.render(view());

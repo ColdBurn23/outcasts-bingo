@@ -68,6 +68,7 @@ class ClanBingoPanel extends PluginPanel
 	private static final String PICKER_VIEW = "picker";
 	private static final String TEAMS_VIEW = "teams";
 	private static final String ALL = "All categories";
+	static final int POPOUT_WIDTH = 560;
 	private static final Color GOLD = new Color(255, 213, 79);
 	private static final Color ORANGE = new Color(255, 152, 31);
 	private static final Color DONE = new Color(46, 125, 50);
@@ -110,10 +111,20 @@ class ClanBingoPanel extends PluginPanel
 	private BingoView view;
 	private String lastSignature;
 	private boolean wildcardMode;
+	/** true for the big pop-out window, false for the sidebar. */
+	private final boolean popout;
+	/** Width the board content is laid out to. */
+	private final int contentWidth;
+	/** Width text wraps at inside the content. */
+	private final int textWidth;
 
-	ClanBingoPanel(ClanBingoPlugin plugin, TaskLibrary library, ItemManager itemManager, SkillIconManager skillIconManager)
+	ClanBingoPanel(ClanBingoPlugin plugin, TaskLibrary library, ItemManager itemManager, SkillIconManager skillIconManager,
+		boolean popout)
 	{
 		super(false);
+		this.popout = popout;
+		this.contentWidth = popout ? POPOUT_WIDTH : PANEL_WIDTH - 10;
+		this.textWidth = contentWidth - 40;
 		this.plugin = plugin;
 		this.library = library;
 		this.itemManager = itemManager;
@@ -133,13 +144,58 @@ class ClanBingoPanel extends PluginPanel
 
 	private static JScrollPane scroll(JPanel content)
 	{
-		JPanel wrap = new JPanel(new BorderLayout());
+		JPanel wrap = new WidthTrackingPanel();
 		wrap.add(content, BorderLayout.NORTH);
 		JScrollPane sp = new JScrollPane(wrap);
 		sp.setBorder(null);
 		sp.getVerticalScrollBar().setUnitIncrement(16);
 		sp.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 		return sp;
+	}
+
+	/** Always as wide as the scroll area, so nothing spills off the right edge. */
+	private static final class WidthTrackingPanel extends JPanel implements javax.swing.Scrollable
+	{
+		WidthTrackingPanel()
+		{
+			super(new BorderLayout());
+		}
+
+		@Override
+		public Dimension getPreferredScrollableViewportSize()
+		{
+			return getPreferredSize();
+		}
+
+		@Override
+		public int getScrollableUnitIncrement(java.awt.Rectangle visible, int orientation, int direction)
+		{
+			return 16;
+		}
+
+		@Override
+		public int getScrollableBlockIncrement(java.awt.Rectangle visible, int orientation, int direction)
+		{
+			return Math.max(16, visible.height - 32);
+		}
+
+		@Override
+		public boolean getScrollableTracksViewportWidth()
+		{
+			return true;
+		}
+
+		@Override
+		public boolean getScrollableTracksViewportHeight()
+		{
+			return false;
+		}
+	}
+
+	@Override
+	public Dimension getPreferredSize()
+	{
+		return popout ? new Dimension(POPOUT_WIDTH + 30, 800) : super.getPreferredSize();
 	}
 
 	// =====================================================================
@@ -149,7 +205,7 @@ class ClanBingoPanel extends PluginPanel
 	void render(BingoView v)
 	{
 		this.view = v;
-		statusLabel.setText(v.getStatus() == null || v.getStatus().isEmpty() ? "" : html(esc(v.getStatus())));
+		statusLabel.setText(v.getStatus() == null || v.getStatus().isEmpty() ? "" : wrap(esc(v.getStatus()), textWidth));
 		statusLabel.setForeground(v.isStatusError() ? new Color(255, 120, 100) : new Color(140, 210, 140));
 		tickClock(v.getNow());
 		String sig = signature(v);
@@ -218,7 +274,7 @@ class ClanBingoPanel extends PluginPanel
 
 		// Banner
 		JPanel banner = box(new Color(42, 33, 22), new Color(92, 67, 32));
-		JLabel title = new JLabel(html(esc(b.getName())));
+		JLabel title = new JLabel(wrap(esc(b.getName()), textWidth));
 		title.setFont(FontManager.getRunescapeBoldFont());
 		title.setForeground(Color.WHITE);
 		banner.add(title);
@@ -329,7 +385,7 @@ class ClanBingoPanel extends PluginPanel
 		int size = b.getSize();
 		JPanel grid = new JPanel(new GridLayout(size, size, 3, 3));
 		grid.setOpaque(false);
-		int width = PANEL_WIDTH - 16;
+		int width = contentWidth - 16;
 		int cell = (width - 3 * (size - 1)) / size;
 		grid.setPreferredSize(new Dimension(width, cell * size + 3 * (size - 1)));
 		grid.setMaximumSize(grid.getPreferredSize());
@@ -345,8 +401,14 @@ class ClanBingoPanel extends PluginPanel
 		}
 
 		// Buttons
-		JPanel buttons = new JPanel(new GridLayout(0, 2, 4, 4));
+		JPanel buttons = new JPanel(new GridLayout(0, popout ? 4 : 2, 4, 4));
 		buttons.setOpaque(false);
+		if (!popout)
+		{
+			JButton big = button("Pop out big board", plugin::openPopout);
+			big.setForeground(GOLD);
+			buttons.add(big);
+		}
 		if (v.isHost())
 		{
 			buttons.add(button("New board", this::newBoard));
@@ -458,7 +520,7 @@ class ClanBingoPanel extends PluginPanel
 		row.add(icon, BorderLayout.WEST);
 		JPanel right = new JPanel(new BorderLayout(0, 2));
 		right.setOpaque(false);
-		JLabel name = new JLabel(html(esc((sq.getIndex() + 1) + ". " + sq.getTask().getName())));
+		JLabel name = new JLabel(wrap(esc((sq.getIndex() + 1) + ". " + sq.getTask().getName()), textWidth - 40));
 		name.setForeground(sq.isCompleted() ? DONE_EDGE : Color.WHITE);
 		right.add(name, BorderLayout.NORTH);
 		JProgressBar bar = new JProgressBar(0, 100);
@@ -784,7 +846,7 @@ class ClanBingoPanel extends PluginPanel
 		JPanel p = new JPanel(new BorderLayout(0, 4));
 		JPanel top = new JPanel(new GridLayout(0, 1, 0, 4));
 		search.setIcon(IconTextField.Icon.SEARCH);
-		search.setPreferredSize(new Dimension(PANEL_WIDTH - 16, 30));
+		search.setPreferredSize(new Dimension(contentWidth - 16, 30));
 		search.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		search.getDocument().addDocumentListener(new DocumentListener()
 		{
@@ -1202,16 +1264,16 @@ class ClanBingoPanel extends PluginPanel
 		return p;
 	}
 
-	private static JPanel note(String text, Color bg, Color edge)
+	private JPanel note(String text, Color bg, Color edge)
 	{
 		JPanel p = box(bg, edge);
 		p.add(small(text, Color.WHITE));
 		return p;
 	}
 
-	private static JLabel small(String text, Color color)
+	private JLabel small(String text, Color color)
 	{
-		JLabel l = new JLabel(html(esc(text)));
+		JLabel l = new JLabel(wrap(esc(text), textWidth));
 		l.setFont(FontManager.getRunescapeSmallFont());
 		l.setForeground(color);
 		return l;
@@ -1221,6 +1283,8 @@ class ClanBingoPanel extends PluginPanel
 	{
 		JButton b = new JButton(html(esc(text)));
 		b.setFocusPainted(false);
+		b.setFont(FontManager.getRunescapeSmallFont());
+		b.setMargin(new java.awt.Insets(4, 2, 4, 2));
 		b.addActionListener(e -> action.run());
 		return b;
 	}
@@ -1355,6 +1419,12 @@ class ClanBingoPanel extends PluginPanel
 	private static String html(String s)
 	{
 		return "<html>" + s + "</html>";
+	}
+
+	/** HTML text that wraps onto more lines instead of running past px pixels. */
+	private static String wrap(String s, int px)
+	{
+		return "<html><div style='width:" + px + "px'>" + s + "</div></html>";
 	}
 
 	private static String esc(String s)

@@ -49,7 +49,7 @@ class SquareCell extends JComponent
 			int ih = image.getHeight(null);
 			if (iw > 0 && ih > 0)
 			{
-				double scale = Math.min(1.0, Math.min((w - 4) / (double) iw, (h - 10) / (double) ih));
+				double scale = Math.min(2.0, Math.min((w - 4) / (double) iw, (h - 10) / (double) ih));
 				int dw = (int) (iw * scale);
 				int dh = (int) (ih * scale);
 				if (dim)
