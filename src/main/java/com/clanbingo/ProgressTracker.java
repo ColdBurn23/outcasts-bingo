@@ -1,14 +1,15 @@
 package com.clanbingo;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Turns game events into tile progress. Has no RuneLite dependencies so it can be unit tested.
- * Every method returns the tiles it just completed, so the plugin can announce them.
+ * Turns game events into your own progress on the board's tasks. Has no RuneLite dependencies so it can be unit tested.
+ * Every method returns the ids of tasks whose progress went up.
  */
 public class ProgressTracker
 {
@@ -18,6 +19,12 @@ public class ProgressTracker
 		"^Your (?:completed |subdued )?(.+?)(?: kill| chest| completion| success| harvest)? count is: ?([\\d,]+)");
 	// "You have completed 12 hard Treasure Trails."
 	private static final Pattern CLUE = Pattern.compile("^You have completed [\\d,]+ (\\w+) Treasure Trails?");
+
+	/** Game messages that mean you got a pet. */
+	static final String[] PET_MESSAGES = {
+		"You have a funny feeling like you",
+		"You feel something weird sneaking into your backpack",
+	};
 
 	private final TaskLibrary library;
 
@@ -53,14 +60,26 @@ public class ProgressTracker
 		return n.startsWith("the ") ? n.substring(4) : n;
 	}
 
-	public List<Tile> onChatMessage(Board board, String message)
+	public static boolean isPetMessage(String message)
 	{
-		List<Tile> done = new ArrayList<>();
+		for (String p : PET_MESSAGES)
+		{
+			if (message.contains(p))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public Set<String> onChatMessage(Board board, Map<String, Long> mine, String message)
+	{
+		Set<String> changed = new LinkedHashSet<>();
 		String kcName = normalizeName(parseKcName(message));
 		String lowerMsg = message.toLowerCase(Locale.ROOT);
-		for (Tile tile : board.getTiles())
+		for (String id : board.getTasks())
 		{
-			BingoTask task = active(tile);
+			BingoTask task = library.get(id);
 			if (task == null)
 			{
 				continue;
@@ -71,7 +90,7 @@ public class ProgressTracker
 				{
 					if (kcName.startsWith(normalizeName(target)))
 					{
-						add(tile, task, 1, done);
+						add(mine, task, 1, changed);
 						break;
 					}
 				}
@@ -82,21 +101,21 @@ public class ProgressTracker
 				{
 					if (lowerMsg.contains(target.toLowerCase(Locale.ROOT)))
 					{
-						add(tile, task, 1, done);
+						add(mine, task, 1, changed);
 						break;
 					}
 				}
 			}
 		}
-		return done;
+		return changed;
 	}
 
-	public List<Tile> onItem(Board board, String itemName, int quantity)
+	public Set<String> onItem(Board board, Map<String, Long> mine, String itemName, int quantity)
 	{
-		List<Tile> done = new ArrayList<>();
-		for (Tile tile : board.getTiles())
+		Set<String> changed = new LinkedHashSet<>();
+		for (String id : board.getTasks())
 		{
-			BingoTask task = active(tile);
+			BingoTask task = library.get(id);
 			if (task == null || task.getType() != TaskType.DROP)
 			{
 				continue;
@@ -105,50 +124,42 @@ public class ProgressTracker
 			{
 				if (target.equalsIgnoreCase(itemName))
 				{
-					// Stackable "x100" style tasks count quantity; single-item tasks count each drop once.
-					add(tile, task, task.getAmount() > 1 ? quantity : 1, done);
+					// Stackable "x100" style tasks count quantity; others count each drop once.
+					boolean stackTask = task.getTargets().size() == 1 && task.getAmount() > 1;
+					add(mine, task, stackTask ? quantity : 1, changed);
 					break;
 				}
 			}
 		}
-		return done;
+		return changed;
 	}
 
-	public List<Tile> onXp(Board board, String skill, long gained)
+	public Set<String> onXp(Board board, Map<String, Long> mine, String skill, long gained)
 	{
-		List<Tile> done = new ArrayList<>();
+		Set<String> changed = new LinkedHashSet<>();
 		if (gained <= 0)
 		{
-			return done;
+			return changed;
 		}
-		for (Tile tile : board.getTiles())
+		for (String id : board.getTasks())
 		{
-			BingoTask task = active(tile);
+			BingoTask task = library.get(id);
 			if (task != null && task.getType() == TaskType.XP && task.getTargets().contains(skill))
 			{
-				add(tile, task, gained, done);
+				add(mine, task, gained, changed);
 			}
 		}
-		return done;
+		return changed;
 	}
 
-	private BingoTask active(Tile tile)
+	private static void add(Map<String, Long> mine, BingoTask task, long amount, Set<String> changed)
 	{
-		if (tile.getTaskId() == null || tile.isCompleted())
+		long before = mine.getOrDefault(task.getId(), 0L);
+		long after = Math.min(task.getAmount(), before + amount);
+		if (after != before)
 		{
-			return null;
-		}
-		return library.get(tile.getTaskId());
-	}
-
-	private static void add(Tile tile, BingoTask task, long amount, List<Tile> done)
-	{
-		tile.setProgress(Math.min(task.getAmount(), tile.getProgress() + amount));
-		if (tile.getProgress() >= task.getAmount())
-		{
-			tile.setCompleted(true);
-			tile.setCompletedAt(System.currentTimeMillis());
-			done.add(tile);
+			mine.put(task.getId(), after);
+			changed.add(task.getId());
 		}
 	}
 }

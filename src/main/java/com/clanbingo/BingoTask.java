@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import lombok.Data;
 
-/** One entry in the task library. Loaded from tasks.json. */
+/** One bingo task, from tasks.json or built by the custom task maker. */
 @Data
 public class BingoTask
 {
@@ -14,6 +14,10 @@ public class BingoTask
 	private TaskType type;
 	private List<String> targets = Collections.emptyList();
 	private long amount = 1;
+	/** Item whose picture is shown on the square, or null. */
+	private Integer iconItemId;
+	/** Skill whose icon is shown on the square (e.g. "Fishing"), or null. */
+	private String skillIcon;
 
 	public long getAmount()
 	{

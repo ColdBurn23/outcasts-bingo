@@ -15,6 +15,7 @@ Task types:
 import json
 import os
 import re
+import sys
 
 tasks = []
 seen = set()
@@ -24,13 +25,46 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def add(category, name, type_, targets, amount=1):
+# Item name -> item id, for task pictures. Built from RuneLite's gameval ItemID.java comments.
+# Pass the path of a fresh ItemID.java as the first argument to rebuild scripts/item_ids.json.
+HERE = os.path.dirname(os.path.abspath(__file__))
+IDS_FILE = os.path.join(HERE, "item_ids.json")
+ALL_IDS = {}
+if len(sys.argv) > 1:
+    src = open(sys.argv[1]).read()
+    for nm, const, i in re.findall(r'/\*\*\s*\n\s*\*\s*(.+?)\s*\n\s*\*/\s*\n\s*public static final int (\w+) = (\d+);', src):
+        if not const.startswith(("CERT_", "PLACEHOLDER_")):
+            ALL_IDS.setdefault(nm.lower(), int(i))
+else:
+    ALL_IDS = json.load(open(IDS_FILE))
+USED_IDS = {}
+missing_icons = []
+
+
+def item_id(name):
+    if name is None:
+        return None
+    i = ALL_IDS.get(name.lower())
+    if i is None:
+        missing_icons.append(name)
+        return None
+    USED_IDS[name.lower()] = i
+    return i
+
+
+def add(category, name, type_, targets, amount=1, icon=None):
     tid = slug(name)
     if tid in seen:
         raise SystemExit("duplicate task id: " + tid)
     seen.add(tid)
-    tasks.append({"id": tid, "name": name, "category": category, "type": type_,
-                  "targets": targets, "amount": amount})
+    t = {"id": tid, "name": name, "category": category, "type": type_, "targets": targets, "amount": amount}
+    if isinstance(icon, str) and icon.startswith("skill:"):
+        t["skillIcon"] = icon[6:]
+    elif icon is not None:
+        iid = item_id(icon)
+        if iid is not None:
+            t["iconItemId"] = iid
+    tasks.append(t)
 
 
 # ---- Bosses: (name in kc message, display name, [kc tiers], {drop task: [items]}) ----
@@ -168,14 +202,43 @@ BOSSES = [
         "Thread of elidinis": ["Thread of elidinis"], "Any ToA jewel": ["Eye of the corruptor", "Jewel of the sun", "Breach of the scarab", "Jewel of amascut"]}),
 ]
 
+PETS = {
+    "Abyssal Sire": "Abyssal orphan", "Alchemical Hydra": "Ikkle hydra", "Araxxor": "Nid", "Artio": "Callisto cub",
+    "Callisto": "Callisto cub", "Calvar'ion": "Vet'ion jr.", "Vet'ion": "Vet'ion jr.", "Spindel": "Venenatis spiderling",
+    "Venenatis": "Venenatis spiderling", "Barrows": "Dharok's helm", "Bryophyta": "Bryophyta's essence", "Obor": "Hill giant club",
+    "Cerberus": "Hellpuppy", "Chaos Elemental": "Pet chaos elemental", "Chaos Fanatic": "Pet chaos elemental",
+    "Crazy Archaeologist": "Fedora", "Scorpia": "Scorpia's offspring", "Commander Zilyana": "Pet zilyana",
+    "General Graardor": "Pet general graardor", "Kree'arra": "Pet kree'arra", "K'ril Tsutsaroth": "Pet k'ril tsutsaroth",
+    "Nex": "Nexling", "Corporeal Beast": "Pet dark core", "Dagannoth Prime": "Pet dagannoth prime",
+    "Dagannoth Rex": "Pet dagannoth rex", "Dagannoth Supreme": "Pet dagannoth supreme", "Deranged Archaeologist": "Fedora",
+    "Duke Sucellus": "Baron", "The Leviathan": "Lil'viathan", "The Whisperer": "Wisp", "Vardorvis": "Butch",
+    "Giant Mole": "Baby mole", "Grotesque Guardians": "Noon", "Hespori": "Bottomless compost bucket",
+    "Kalphite Queen": "Kalphite princess", "King Black Dragon": "Prince black dragon", "Kraken": "Pet kraken",
+    "Thermonuclear smoke devil": "Pet smoke devil", "Nightmare": "Little nightmare", "Phosani's Nightmare": "Little nightmare",
+    "Phantom Muspah": "Muphin", "Sarachnis": "Sraracha", "Scurrius": "Scurry", "Skotizo": "Skotos", "TzTok-Jad": "Tzrek-jad",
+    "TzKal-Zuk": "Jal-nib-rek", "Sol Heredit": "Smol heredit", "Vorkath": "Vorki", "Zulrah": "Pet snakeling",
+    "Zalcano": "Smolcano", "Gauntlet": "Youngllef", "Corrupted Gauntlet": "Corrupted youngllef", "Amoxliatl": "Moxi",
+    "The Hueycoatl": "Huberte", "Royal Titans": "Bran", "Lunar Chest": "Blood moon helm", "Yama": "Yami",
+    "Tempoross": "Tiny tempor", "Wintertodt": "Phoenix", "Chambers of Xeric": "Olmlet", "Theatre of Blood": "Lil' zik",
+    "Tombs of Amascut": "Tumeken's guardian",
+}
+bosses_out = []
+
 for kc_name, display, tiers, drops in BOSSES:
     cat = "Raids" if kc_name in ("Chambers of Xeric", "Theatre of Blood", "Tombs of Amascut") else \
         "Minigames" if kc_name in ("Tempoross", "Wintertodt", "Barrows", "Lunar Chest", "Gauntlet", "Corrupted Gauntlet") else "Bosses"
+    pet = PETS.get(kc_name)
     for t in tiers:
         verb = "Complete" if cat in ("Raids", "Minigames") else "Kill"
-        add(cat, f"{verb} {display} x{t}", "KC", [kc_name], t)
+        add(cat, f"{verb} {display} x{t}", "KC", [kc_name], t, pet)
+    uniques = []
     for dname, items in drops.items():
-        add("Drops", f"Get {dname}" if not dname.startswith("Any") else f"Get {dname[0].lower()}{dname[1:]}", "DROP", items)
+        add("Drops", f"Get {dname}" if not dname.startswith("Any") else f"Get {dname[0].lower()}{dname[1:]}", "DROP", items,
+            1, items[0])
+        uniques += [i for i in items if i not in uniques]
+    if display:
+        bosses_out.append({"kcName": kc_name, "name": display, "category": cat, "icon": item_id(pet) if pet else None,
+                           "uniques": uniques})
 
 # ---- Slayer & general drops ----
 SLAYER_DROPS = {
@@ -207,12 +270,13 @@ for dname, items in SLAYER_DROPS.items():
     m = re.search(r" x(\d+)$", dname)
     if m:
         amount = int(m.group(1))
-    add("Drops", f"Get {dname[0].lower() + dname[1:] if dname.startswith('Any') else dname}", "DROP", items, amount)
+    add("Drops", f"Get {dname[0].lower() + dname[1:] if dname.startswith('Any') else dname}", "DROP", items, amount, items[0])
 
 # ---- Clues ----
 for tier in ["Beginner", "Easy", "Medium", "Hard", "Elite", "Master"]:
     for n in ([1, 5, 10] if tier in ("Beginner", "Easy", "Medium", "Hard") else [1, 3, 5]):
-        add("Clues", f"Complete {n} {tier.lower()} clue{'s' if n > 1 else ''}", "KC", [f"{tier} Treasure Trails"], n)
+        add("Clues", f"Complete {n} {tier.lower()} clue{'s' if n > 1 else ''}", "KC", [f"{tier} Treasure Trails"], n,
+            f"Reward casket ({tier.lower()})")
 CLUE_DROPS = {
     "Any 3rd age item": ["3rd age full helmet", "3rd age platebody", "3rd age platelegs", "3rd age plateskirt", "3rd age kiteshield",
                          "3rd age range coif", "3rd age range top", "3rd age range legs", "3rd age vambraces", "3rd age mage hat",
@@ -227,10 +291,10 @@ CLUE_DROPS = {
                                                                      "Rune full helm (t)", "Rune platebody (t)", "Rune platelegs (t)", "Rune kiteshield (t)"],
     "Ring of nature": ["Ring of nature"], "Ring of coins": ["Ring of coins"], "Gilded piece": ["Gilded full helm", "Gilded platebody", "Gilded platelegs", "Gilded plateskirt", "Gilded kiteshield", "Gilded scimitar", "Gilded boots"],
     "Ornament kit (any dragon)": ["Dragon defender ornament kit", "Dragon platebody ornament kit", "Dragon kiteshield ornament kit", "Dragon full helm ornament kit", "Dragon chainbody ornament kit", "Dragon legs/skirt ornament kit", "Dragon scimitar ornament kit", "Dragon boots ornament kit"],
-    "Black pick or Bucket helm (g)": ["Bucket helm (g)", "Black pickaxe"], "Ranger's tunic": ["Ranger's tunic"],
+    "Black pick or Bucket helm (g)": ["Bucket helm (g)", "Black pickaxe"], "Rangers' tunic": ["Rangers' tunic"],
 }
 for dname, items in CLUE_DROPS.items():
-    add("Clues", f"Get {dname[0].lower() + dname[1:] if dname.startswith('Any') else dname}", "DROP", items)
+    add("Clues", f"Get {dname[0].lower() + dname[1:] if dname.startswith('Any') else dname}", "DROP", items, 1, items[0])
 
 # ---- Skilling XP ----
 SKILLS = ["Attack", "Strength", "Defence", "Ranged", "Prayer", "Magic", "Runecraft", "Construction", "Hitpoints",
@@ -239,28 +303,28 @@ SKILLS = ["Attack", "Strength", "Defence", "Ranged", "Prayer", "Magic", "Runecra
 TIERS = [(100_000, "100k"), (250_000, "250k"), (500_000, "500k"), (1_000_000, "1M"), (2_500_000, "2.5M")]
 for s in SKILLS:
     for xp, label in TIERS:
-        add("Skilling", f"Gain {label} {s} XP", "XP", [s], xp)
+        add("Skilling", f"Gain {label} {s} XP", "XP", [s], xp, "skill:" + s)
 for xp, label in [(5_000_000, "5M"), (10_000_000, "10M"), (25_000_000, "25M")]:
-    add("Skilling", f"Gain {label} total XP", "XP", ["Overall"], xp)
+    add("Skilling", f"Gain {label} total XP", "XP", ["Overall"], xp, "Max cape")
 
 # ---- Skilling items & minigames (detected from loot or chat) ----
-add("Skilling", "Get any skilling pet", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack"])
+add("Skilling", "Get any skilling pet", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack"], 1, "Heron")
 for n in [1, 5, 10]:
-    add("Skilling", f"Find {n} clue{'s' if n > 1 else ''} while skilling", "CHAT", ["You have a sneaking suspicion"], n)
-add("Skilling", "Receive a level-up in any skill", "CHAT", ["Congratulations, you've just advanced"], 1)
-add("Skilling", "Receive 10 level-ups", "CHAT", ["Congratulations, you've just advanced"], 10)
-add("Skilling", "Receive 25 level-ups", "CHAT", ["Congratulations, you've just advanced"], 25)
-add("Skilling", "Reach a 99 in any skill", "CHAT", ["You are now level 99."], 1)
+    add("Skilling", f"Find {n} clue{'s' if n > 1 else ''} while skilling", "CHAT", ["You have a sneaking suspicion"], n, "Clue nest (hard)")
+add("Skilling", "Receive a level-up in any skill", "CHAT", ["Congratulations, you've just advanced"], 1, "Book of knowledge")
+add("Skilling", "Receive 10 level-ups", "CHAT", ["Congratulations, you've just advanced"], 10, "Book of knowledge")
+add("Skilling", "Receive 25 level-ups", "CHAT", ["Congratulations, you've just advanced"], 25, "Book of knowledge")
+add("Skilling", "Reach a 99 in any skill", "CHAT", ["You are now level 99."], 1, "Max cape")
 
 # ---- Misc / pets / collection log ----
-add("Misc", "Get any pet", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack"])
+add("Misc", "Get any pet", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack"], 1, "Heron")
 add("Misc", "Get a pet (would-have-been-followed counts)", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack", "You have a funny feeling like you would have been followed"])
 for n in [1, 5, 10, 25, 50]:
-    add("Misc", f"Fill {n} new collection log slot{'s' if n > 1 else ''}", "CHAT", ["New item added to your collection log"], n)
+    add("Misc", f"Fill {n} new collection log slot{'s' if n > 1 else ''}", "CHAT", ["New item added to your collection log"], n, "Collection log")
 for n in [1, 5, 10]:
-    add("Misc", f"Kill {n} superior slayer monster{'s' if n > 1 else ''}", "CHAT", ["A superior foe has appeared"], n)
+    add("Misc", f"Kill {n} superior slayer monster{'s' if n > 1 else ''}", "CHAT", ["A superior foe has appeared"], n, "Imbued heart")
 for n in [5, 25, 50]:
-    add("Misc", f"Complete {n} slayer task{'s' if n > 1 else ''}", "CHAT", ["You have completed your task!"], n)
+    add("Misc", f"Complete {n} slayer task{'s' if n > 1 else ''}", "CHAT", ["You have completed your task!"], n, "Enchanted gem")
 for n in [1, 5]:
     add("Misc", f"Complete {n} combat achievement task{'s' if n > 1 else ''}", "CHAT", ["combat task:"], n)
 add("Misc", "Complete an achievement diary", "CHAT", ["You have completed all of the"], 1)
@@ -301,11 +365,18 @@ for dname, items in MINIGAME_DROPS.items():
     m = re.search(r" x(\d+)$", dname)
     if m:
         amount = int(m.group(1))
-    add("Minigames", f"Get {dname[0].lower() + dname[1:] if dname.startswith('Any') else dname}", "DROP", items, amount)
+    add("Minigames", f"Get {dname[0].lower() + dname[1:] if dname.startswith('Any') else dname}", "DROP", items, amount, items[0])
 
-out = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "com", "clanbingo", "tasks.json")
-os.makedirs(os.path.dirname(out), exist_ok=True)
-with open(out, "w") as f:
+res = os.path.join(HERE, "..", "src", "main", "resources", "com", "clanbingo")
+os.makedirs(res, exist_ok=True)
+with open(os.path.join(res, "tasks.json"), "w") as f:
     json.dump(tasks, f, indent=1)
+with open(os.path.join(res, "bosses.json"), "w") as f:
+    json.dump(bosses_out, f, indent=1)
+if len(sys.argv) > 1:
+    with open(IDS_FILE, "w") as f:
+        json.dump(dict(sorted(USED_IDS.items())), f, indent=0)
+if missing_icons:
+    print("no item id for:", sorted(set(missing_icons)))
 from collections import Counter
 print(len(tasks), "tasks", Counter(t["category"] for t in tasks))

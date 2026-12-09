@@ -2,71 +2,96 @@ package com.clanbingo;
 
 import com.google.gson.Gson;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Base64;
-import java.util.List;
 
 /**
- * Turns a board layout into a short text code clan members can paste into their own plugin.
- * Only the layout is shared (name, size, task ids), never anyone's progress.
+ * Share codes.
+ * <ul>
+ * <li>BINGO2:... is a board layout and rules, for playing on your own.</li>
+ * <li>BINGOLIVE:... joins a live board: it holds the database address and the board id.</li>
+ * </ul>
  */
 public final class BoardCodec
 {
-	private static final String PREFIX = "BINGO1:";
+	static final String BOARD_PREFIX = "BINGO2:";
+	static final String LIVE_PREFIX = "BINGOLIVE:";
 
 	private BoardCodec()
 	{
 	}
 
-	private static class Layout
+	public static String exportBoard(Gson gson, Board board)
 	{
-		String n;
-		int s;
-		List<String> t;
+		return BOARD_PREFIX + encode(gson.toJson(board));
 	}
 
-	public static String export(Gson gson, Board board)
+	public static String exportLive(String serverUrl, String boardId)
 	{
-		Layout l = new Layout();
-		l.n = board.getName();
-		l.s = board.getSize();
-		l.t = new ArrayList<>();
-		for (Tile tile : board.getTiles())
+		return LIVE_PREFIX + encode(serverUrl + "|" + boardId);
+	}
+
+	public static boolean isLiveCode(String code)
+	{
+		return code != null && code.trim().startsWith(LIVE_PREFIX);
+	}
+
+	/** Returns {serverUrl, boardId}. */
+	public static String[] parseLive(String code)
+	{
+		String[] p = decode(code.trim().substring(LIVE_PREFIX.length())).split("\\|", 2);
+		if (p.length != 2 || LiveClient.cleanBaseUrl(p[0]) == null || !p[1].matches("[A-Za-z0-9_-]{4,40}"))
 		{
-			l.t.add(tile.getTaskId());
+			throw new IllegalArgumentException("The board code is damaged. Copy it again.");
 		}
-		return PREFIX + Base64.getUrlEncoder().withoutPadding()
-			.encodeToString(gson.toJson(l).getBytes(StandardCharsets.UTF_8));
+		return new String[]{LiveClient.cleanBaseUrl(p[0]), p[1]};
 	}
 
-	/** Builds a fresh board (no progress) from a code. Throws IllegalArgumentException if the code is bad. */
-	public static Board parse(Gson gson, TaskLibrary library, String code)
+	/** Reads a board code. Throws IllegalArgumentException if the code is bad. */
+	public static Board parseBoard(Gson gson, TaskLibrary library, String code)
 	{
 		String c = code == null ? "" : code.trim();
-		if (!c.startsWith(PREFIX))
+		if (!c.startsWith(BOARD_PREFIX))
 		{
-			throw new IllegalArgumentException("That isn't a Clan Bingo board code.");
+			throw new IllegalArgumentException("That isn't an Outcasts Bingo board code.");
 		}
-		Layout l;
+		Board b;
 		try
 		{
-			String json = new String(Base64.getUrlDecoder().decode(c.substring(PREFIX.length())), StandardCharsets.UTF_8);
-			l = gson.fromJson(json, Layout.class);
+			b = gson.fromJson(decode(c.substring(BOARD_PREFIX.length())), Board.class);
 		}
 		catch (RuntimeException e)
 		{
 			throw new IllegalArgumentException("The board code is damaged. Copy it again.");
 		}
-		if (l == null || l.t == null || l.s < Board.MIN_SIZE || l.s > Board.MAX_SIZE || l.t.size() != l.s * l.s)
+		if (b == null || b.getTasks() == null)
 		{
 			throw new IllegalArgumentException("The board code is damaged. Copy it again.");
 		}
-		Board b = Board.create(l.n == null ? "Clan Bingo" : l.n, l.s);
-		for (int i = 0; i < l.t.size(); i++)
+		b.normalize();
+		for (int i = 0; i < b.getTasks().size(); i++)
 		{
-			String id = l.t.get(i);
-			b.getTiles().get(i).setTaskId(library.get(id) != null ? id : null);
+			if (library.get(b.getTasks().get(i)) == null)
+			{
+				b.setTaskAt(i, null);
+			}
 		}
 		return b;
+	}
+
+	private static String encode(String s)
+	{
+		return Base64.getUrlEncoder().withoutPadding().encodeToString(s.getBytes(StandardCharsets.UTF_8));
+	}
+
+	private static String decode(String s)
+	{
+		try
+		{
+			return new String(Base64.getUrlDecoder().decode(s.trim()), StandardCharsets.UTF_8);
+		}
+		catch (IllegalArgumentException e)
+		{
+			throw new IllegalArgumentException("The board code is damaged. Copy it again.");
+		}
 	}
 }

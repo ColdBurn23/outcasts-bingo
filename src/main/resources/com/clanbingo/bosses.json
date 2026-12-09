@@ -1,0 +1,705 @@
+[
+ {
+  "kcName": "Abyssal Sire",
+  "name": "Abyssal Sire",
+  "category": "Bosses",
+  "icon": 13262,
+  "uniques": [
+   "Unsired",
+   "Abyssal dagger",
+   "Bludgeon axon",
+   "Bludgeon claw",
+   "Bludgeon spine"
+  ]
+ },
+ {
+  "kcName": "Alchemical Hydra",
+  "name": "Alchemical Hydra",
+  "category": "Bosses",
+  "icon": 22746,
+  "uniques": [
+   "Hydra's claw",
+   "Hydra leather",
+   "Hydra tail",
+   "Hydra's eye",
+   "Hydra's fang",
+   "Hydra's heart"
+  ]
+ },
+ {
+  "kcName": "Araxxor",
+  "name": "Araxxor",
+  "category": "Bosses",
+  "icon": 29836,
+  "uniques": [
+   "Noxious point",
+   "Noxious blade",
+   "Noxious pommel",
+   "Araxyte fang",
+   "Araxyte head"
+  ]
+ },
+ {
+  "kcName": "Artio",
+  "name": "Artio",
+  "category": "Bosses",
+  "icon": 13178,
+  "uniques": []
+ },
+ {
+  "kcName": "Callisto",
+  "name": "Callisto",
+  "category": "Bosses",
+  "icon": 13178,
+  "uniques": [
+   "Tyrannical ring",
+   "Claws of callisto"
+  ]
+ },
+ {
+  "kcName": "Calvar'ion",
+  "name": "Calvar'ion",
+  "category": "Bosses",
+  "icon": 13179,
+  "uniques": []
+ },
+ {
+  "kcName": "Vet'ion",
+  "name": "Vet'ion",
+  "category": "Bosses",
+  "icon": 13179,
+  "uniques": [
+   "Ring of the gods",
+   "Skull of vet'ion"
+  ]
+ },
+ {
+  "kcName": "Spindel",
+  "name": "Spindel",
+  "category": "Bosses",
+  "icon": 13177,
+  "uniques": []
+ },
+ {
+  "kcName": "Venenatis",
+  "name": "Venenatis",
+  "category": "Bosses",
+  "icon": 13177,
+  "uniques": [
+   "Treasonous ring",
+   "Fangs of venenatis"
+  ]
+ },
+ {
+  "kcName": "Barrows",
+  "name": "Barrows",
+  "category": "Minigames",
+  "icon": 4716,
+  "uniques": [
+   "Ahrim's hood",
+   "Ahrim's robetop",
+   "Ahrim's robeskirt",
+   "Ahrim's staff",
+   "Dharok's helm",
+   "Dharok's platebody",
+   "Dharok's platelegs",
+   "Dharok's greataxe",
+   "Guthan's helm",
+   "Guthan's platebody",
+   "Guthan's chainskirt",
+   "Guthan's warspear",
+   "Karil's coif",
+   "Karil's leathertop",
+   "Karil's leatherskirt",
+   "Karil's crossbow",
+   "Torag's helm",
+   "Torag's platebody",
+   "Torag's platelegs",
+   "Torag's hammers",
+   "Verac's helm",
+   "Verac's brassard",
+   "Verac's plateskirt",
+   "Verac's flail"
+  ]
+ },
+ {
+  "kcName": "Bryophyta",
+  "name": "Bryophyta",
+  "category": "Bosses",
+  "icon": 22372,
+  "uniques": [
+   "Bryophyta's essence"
+  ]
+ },
+ {
+  "kcName": "Obor",
+  "name": "Obor",
+  "category": "Bosses",
+  "icon": 20756,
+  "uniques": [
+   "Hill giant club"
+  ]
+ },
+ {
+  "kcName": "Cerberus",
+  "name": "Cerberus",
+  "category": "Bosses",
+  "icon": 13247,
+  "uniques": [
+   "Primordial crystal",
+   "Pegasian crystal",
+   "Eternal crystal",
+   "Smouldering stone"
+  ]
+ },
+ {
+  "kcName": "Chaos Elemental",
+  "name": "Chaos Elemental",
+  "category": "Bosses",
+  "icon": 11995,
+  "uniques": []
+ },
+ {
+  "kcName": "Chaos Fanatic",
+  "name": "Chaos Fanatic",
+  "category": "Bosses",
+  "icon": 11995,
+  "uniques": [
+   "Odium shard 1",
+   "Malediction shard 1"
+  ]
+ },
+ {
+  "kcName": "Crazy Archaeologist",
+  "name": "Crazy Archaeologist",
+  "category": "Bosses",
+  "icon": 11990,
+  "uniques": [
+   "Fedora"
+  ]
+ },
+ {
+  "kcName": "Scorpia",
+  "name": "Scorpia",
+  "category": "Bosses",
+  "icon": 13181,
+  "uniques": [
+   "Odium shard 3",
+   "Malediction shard 3"
+  ]
+ },
+ {
+  "kcName": "Commander Zilyana",
+  "name": "Commander Zilyana",
+  "category": "Bosses",
+  "icon": 12651,
+  "uniques": [
+   "Armadyl crossbow",
+   "Saradomin sword",
+   "Saradomin's light",
+   "Saradomin hilt"
+  ]
+ },
+ {
+  "kcName": "General Graardor",
+  "name": "General Graardor",
+  "category": "Bosses",
+  "icon": 12650,
+  "uniques": [
+   "Bandos chestplate",
+   "Bandos tassets",
+   "Bandos boots",
+   "Bandos hilt"
+  ]
+ },
+ {
+  "kcName": "Kree'arra",
+  "name": "Kree'arra",
+  "category": "Bosses",
+  "icon": 12649,
+  "uniques": [
+   "Armadyl helmet",
+   "Armadyl chestplate",
+   "Armadyl chainskirt",
+   "Armadyl hilt"
+  ]
+ },
+ {
+  "kcName": "K'ril Tsutsaroth",
+  "name": "K'ril Tsutsaroth",
+  "category": "Bosses",
+  "icon": 12652,
+  "uniques": [
+   "Staff of the dead",
+   "Zamorakian spear",
+   "Steam battlestaff",
+   "Zamorak hilt"
+  ]
+ },
+ {
+  "kcName": "Nex",
+  "name": "Nex",
+  "category": "Bosses",
+  "icon": 26348,
+  "uniques": [
+   "Torva full helm (damaged)",
+   "Torva platebody (damaged)",
+   "Torva platelegs (damaged)",
+   "Zaryte vambraces",
+   "Nihil horn",
+   "Ancient hilt"
+  ]
+ },
+ {
+  "kcName": "Corporeal Beast",
+  "name": "Corporeal Beast",
+  "category": "Bosses",
+  "icon": 12816,
+  "uniques": [
+   "Spectral sigil",
+   "Arcane sigil",
+   "Elysian sigil",
+   "Holy elixir",
+   "Spirit shield"
+  ]
+ },
+ {
+  "kcName": "Dagannoth Prime",
+  "name": "Dagannoth Prime",
+  "category": "Bosses",
+  "icon": 12644,
+  "uniques": [
+   "Seers ring",
+   "Mud battlestaff"
+  ]
+ },
+ {
+  "kcName": "Dagannoth Rex",
+  "name": "Dagannoth Rex",
+  "category": "Bosses",
+  "icon": 12645,
+  "uniques": [
+   "Berserker ring",
+   "Warrior ring"
+  ]
+ },
+ {
+  "kcName": "Dagannoth Supreme",
+  "name": "Dagannoth Supreme",
+  "category": "Bosses",
+  "icon": 12643,
+  "uniques": [
+   "Archers ring",
+   "Seercull"
+  ]
+ },
+ {
+  "kcName": "Deranged Archaeologist",
+  "name": "Deranged Archaeologist",
+  "category": "Bosses",
+  "icon": 11990,
+  "uniques": []
+ },
+ {
+  "kcName": "Duke Sucellus",
+  "name": "Duke Sucellus",
+  "category": "Bosses",
+  "icon": 28250,
+  "uniques": [
+   "Magus vestige",
+   "Eye of the duke",
+   "Chromium ingot"
+  ]
+ },
+ {
+  "kcName": "The Leviathan",
+  "name": "The Leviathan",
+  "category": "Bosses",
+  "icon": 28252,
+  "uniques": [
+   "Venator vestige",
+   "Leviathan's lure"
+  ]
+ },
+ {
+  "kcName": "The Whisperer",
+  "name": "The Whisperer",
+  "category": "Bosses",
+  "icon": 28246,
+  "uniques": [
+   "Bellator vestige",
+   "Siren's staff"
+  ]
+ },
+ {
+  "kcName": "Vardorvis",
+  "name": "Vardorvis",
+  "category": "Bosses",
+  "icon": 28248,
+  "uniques": [
+   "Ultor vestige",
+   "Executioner's axe head"
+  ]
+ },
+ {
+  "kcName": "Giant Mole",
+  "name": "Giant Mole",
+  "category": "Bosses",
+  "icon": 12646,
+  "uniques": [
+   "Mole claw",
+   "Mole skin"
+  ]
+ },
+ {
+  "kcName": "Grotesque Guardians",
+  "name": "Grotesque Guardians",
+  "category": "Bosses",
+  "icon": 21748,
+  "uniques": [
+   "Granite maul",
+   "Granite gloves",
+   "Granite ring",
+   "Granite hammer",
+   "Black tourmaline core",
+   "Jar of stone"
+  ]
+ },
+ {
+  "kcName": "Hespori",
+  "name": "Hespori",
+  "category": "Bosses",
+  "icon": 22994,
+  "uniques": [
+   "Bottomless compost bucket"
+  ]
+ },
+ {
+  "kcName": "Kalphite Queen",
+  "name": "Kalphite Queen",
+  "category": "Bosses",
+  "icon": 12647,
+  "uniques": [
+   "Dragon chainbody",
+   "Kq head"
+  ]
+ },
+ {
+  "kcName": "King Black Dragon",
+  "name": "King Black Dragon",
+  "category": "Bosses",
+  "icon": 12653,
+  "uniques": [
+   "Kbd heads",
+   "Dragon pickaxe",
+   "Draconic visage"
+  ]
+ },
+ {
+  "kcName": "Kraken",
+  "name": "Kraken",
+  "category": "Bosses",
+  "icon": 12655,
+  "uniques": [
+   "Kraken tentacle",
+   "Trident of the seas (full)"
+  ]
+ },
+ {
+  "kcName": "Thermonuclear smoke devil",
+  "name": "Thermonuclear Smoke Devil",
+  "category": "Bosses",
+  "icon": 12648,
+  "uniques": [
+   "Occult necklace",
+   "Smoke battlestaff"
+  ]
+ },
+ {
+  "kcName": "Nightmare",
+  "name": "The Nightmare",
+  "category": "Bosses",
+  "icon": 24491,
+  "uniques": [
+   "Eldritch orb",
+   "Harmonised orb",
+   "Volatile orb",
+   "Inquisitor's great helm",
+   "Inquisitor's hauberk",
+   "Inquisitor's plateskirt",
+   "Inquisitor's mace",
+   "Nightmare staff"
+  ]
+ },
+ {
+  "kcName": "Phosani's Nightmare",
+  "name": "Phosani's Nightmare",
+  "category": "Bosses",
+  "icon": 24491,
+  "uniques": []
+ },
+ {
+  "kcName": "Phantom Muspah",
+  "name": "Phantom Muspah",
+  "category": "Bosses",
+  "icon": 27590,
+  "uniques": [
+   "Venator shard",
+   "Ancient icon"
+  ]
+ },
+ {
+  "kcName": "Sarachnis",
+  "name": "Sarachnis",
+  "category": "Bosses",
+  "icon": 23495,
+  "uniques": [
+   "Sarachnis cudgel"
+  ]
+ },
+ {
+  "kcName": "Scurrius",
+  "name": "Scurrius",
+  "category": "Bosses",
+  "icon": 28801,
+  "uniques": []
+ },
+ {
+  "kcName": "Skotizo",
+  "name": "Skotizo",
+  "category": "Bosses",
+  "icon": 21273,
+  "uniques": [
+   "Dark claw",
+   "Jar of darkness"
+  ]
+ },
+ {
+  "kcName": "TzTok-Jad",
+  "name": "TzTok-Jad (Fight Caves)",
+  "category": "Bosses",
+  "icon": 13225,
+  "uniques": []
+ },
+ {
+  "kcName": "TzKal-Zuk",
+  "name": "TzKal-Zuk (Inferno)",
+  "category": "Bosses",
+  "icon": 21291,
+  "uniques": []
+ },
+ {
+  "kcName": "Sol Heredit",
+  "name": "Sol Heredit (Colosseum)",
+  "category": "Bosses",
+  "icon": 28960,
+  "uniques": [
+   "Sunfire fanatic helm",
+   "Sunfire fanatic cuirass",
+   "Sunfire fanatic chausses",
+   "Echo crystal",
+   "Tonalztics of ralos (uncharged)"
+  ]
+ },
+ {
+  "kcName": "Vorkath",
+  "name": "Vorkath",
+  "category": "Bosses",
+  "icon": 21992,
+  "uniques": [
+   "Vorkath's head",
+   "Dragonbone necklace",
+   "Skeletal visage",
+   "Jar of decay"
+  ]
+ },
+ {
+  "kcName": "Zulrah",
+  "name": "Zulrah",
+  "category": "Bosses",
+  "icon": 12921,
+  "uniques": [
+   "Tanzanite fang",
+   "Magic fang",
+   "Serpentine visage",
+   "Uncut onyx",
+   "Tanzanite mutagen",
+   "Magma mutagen"
+  ]
+ },
+ {
+  "kcName": "Zalcano",
+  "name": "Zalcano",
+  "category": "Bosses",
+  "icon": 23760,
+  "uniques": [
+   "Crystal tool seed",
+   "Zalcano shard"
+  ]
+ },
+ {
+  "kcName": "Gauntlet",
+  "name": "The Gauntlet",
+  "category": "Minigames",
+  "icon": 23757,
+  "uniques": []
+ },
+ {
+  "kcName": "Corrupted Gauntlet",
+  "name": "The Corrupted Gauntlet",
+  "category": "Minigames",
+  "icon": 23759,
+  "uniques": [
+   "Enhanced crystal weapon seed",
+   "Crystal armour seed"
+  ]
+ },
+ {
+  "kcName": "Amoxliatl",
+  "name": "Amoxliatl",
+  "category": "Bosses",
+  "icon": 30154,
+  "uniques": [
+   "Glacial temotli"
+  ]
+ },
+ {
+  "kcName": "The Hueycoatl",
+  "name": "The Hueycoatl",
+  "category": "Bosses",
+  "icon": 30152,
+  "uniques": [
+   "Dragon hunter wand",
+   "Hueycoatl hide",
+   "Tome of earth (empty)"
+  ]
+ },
+ {
+  "kcName": "Royal Titans",
+  "name": "The Royal Titans",
+  "category": "Bosses",
+  "icon": 30622,
+  "uniques": [
+   "Fire element staff crown",
+   "Ice element staff crown",
+   "Deadeye prayer scroll",
+   "Mystic vigour prayer scroll"
+  ]
+ },
+ {
+  "kcName": "Lunar Chest",
+  "name": "Lunar Chest (Moons of Peril)",
+  "category": "Minigames",
+  "icon": 29028,
+  "uniques": [
+   "Blood moon helm",
+   "Blood moon chestplate",
+   "Blood moon tassets",
+   "Dual macuahuitl",
+   "Blue moon helm",
+   "Blue moon chestplate",
+   "Blue moon tassets",
+   "Blue moon spear",
+   "Eclipse moon helm",
+   "Eclipse moon chestplate",
+   "Eclipse moon tassets",
+   "Eclipse atlatl"
+  ]
+ },
+ {
+  "kcName": "Yama",
+  "name": "Yama",
+  "category": "Bosses",
+  "icon": 30888,
+  "uniques": [
+   "Oathplate helm",
+   "Oathplate chest",
+   "Oathplate legs",
+   "Soulflame horn"
+  ]
+ },
+ {
+  "kcName": "Tempoross",
+  "name": "Tempoross",
+  "category": "Minigames",
+  "icon": 25602,
+  "uniques": [
+   "Fish barrel",
+   "Big harpoonfish",
+   "Tome of water (empty)",
+   "Dragon harpoon"
+  ]
+ },
+ {
+  "kcName": "Wintertodt",
+  "name": "Wintertodt",
+  "category": "Minigames",
+  "icon": 20693,
+  "uniques": [
+   "Pyromancer hood",
+   "Pyromancer garb",
+   "Pyromancer robe",
+   "Pyromancer boots",
+   "Tome of fire (empty)",
+   "Bruma torch",
+   "Warm gloves",
+   "Dragon axe"
+  ]
+ },
+ {
+  "kcName": "Chambers of Xeric",
+  "name": "Chambers of Xeric",
+  "category": "Raids",
+  "icon": 20851,
+  "uniques": [
+   "Dexterous prayer scroll",
+   "Arcane prayer scroll",
+   "Twisted buckler",
+   "Dragon hunter crossbow",
+   "Dinh's bulwark",
+   "Ancestral hat",
+   "Ancestral robe top",
+   "Ancestral robe bottom",
+   "Dragon claws",
+   "Elder maul",
+   "Kodai insignia",
+   "Twisted bow",
+   "Olmlet"
+  ]
+ },
+ {
+  "kcName": "Theatre of Blood",
+  "name": "Theatre of Blood",
+  "category": "Raids",
+  "icon": 22473,
+  "uniques": [
+   "Avernic defender hilt",
+   "Ghrazi rapier",
+   "Sanguinesti staff (uncharged)",
+   "Justiciar faceguard",
+   "Justiciar chestguard",
+   "Justiciar legguards",
+   "Scythe of vitur (uncharged)"
+  ]
+ },
+ {
+  "kcName": "Tombs of Amascut",
+  "name": "Tombs of Amascut",
+  "category": "Raids",
+  "icon": 27352,
+  "uniques": [
+   "Osmumten's fang",
+   "Lightbearer",
+   "Elidinis' ward",
+   "Masori mask",
+   "Masori body",
+   "Masori chaps",
+   "Tumeken's shadow (uncharged)",
+   "Thread of elidinis",
+   "Eye of the corruptor",
+   "Jewel of the sun",
+   "Breach of the scarab",
+   "Jewel of amascut"
+  ]
+ }
+]
