@@ -1,0 +1,5363 @@
+[
+ {
+  "id": "kill-abyssal-sire-x25",
+  "name": "Kill Abyssal Sire x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Abyssal Sire"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-abyssal-sire-x100",
+  "name": "Kill Abyssal Sire x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Abyssal Sire"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-unsired",
+  "name": "Get Unsired",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Unsired"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-abyssal-dagger",
+  "name": "Get Abyssal dagger",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Abyssal dagger"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-bludgeon-piece",
+  "name": "Get Bludgeon piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bludgeon axon",
+   "Bludgeon claw",
+   "Bludgeon spine"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-alchemical-hydra-x25",
+  "name": "Kill Alchemical Hydra x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Alchemical Hydra"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-alchemical-hydra-x100",
+  "name": "Kill Alchemical Hydra x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Alchemical Hydra"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-hydra-s-claw",
+  "name": "Get Hydra's claw",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hydra's claw"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-hydra-leather",
+  "name": "Get Hydra leather",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hydra leather"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-hydra-tail",
+  "name": "Get Hydra tail",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hydra tail"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-hydra-ring-piece",
+  "name": "Get any Hydra ring piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hydra's eye",
+   "Hydra's fang",
+   "Hydra's heart"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-araxxor-x25",
+  "name": "Kill Araxxor x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Araxxor"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-araxxor-x100",
+  "name": "Kill Araxxor x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Araxxor"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-noxious-point-blade-pommel",
+  "name": "Get Noxious point/blade/pommel",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Noxious point",
+   "Noxious blade",
+   "Noxious pommel"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-araxyte-fang",
+  "name": "Get Araxyte fang",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Araxyte fang"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-araxyte-head",
+  "name": "Get Araxyte head",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Araxyte head"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-artio-x25",
+  "name": "Kill Artio x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Artio"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-callisto-x25",
+  "name": "Kill Callisto x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Callisto"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-callisto-x100",
+  "name": "Kill Callisto x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Callisto"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-tyrannical-ring",
+  "name": "Get Tyrannical ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tyrannical ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-claws-of-callisto",
+  "name": "Get Claws of callisto",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Claws of callisto"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-calvar-ion-x25",
+  "name": "Kill Calvar'ion x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Calvar'ion"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-vet-ion-x25",
+  "name": "Kill Vet'ion x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Vet'ion"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-vet-ion-x100",
+  "name": "Kill Vet'ion x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Vet'ion"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-ring-of-the-gods",
+  "name": "Get Ring of the gods",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ring of the gods"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-skull-of-vet-ion",
+  "name": "Get Skull of vet'ion",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Skull of vet'ion"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-spindel-x25",
+  "name": "Kill Spindel x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Spindel"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-venenatis-x25",
+  "name": "Kill Venenatis x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Venenatis"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-venenatis-x100",
+  "name": "Kill Venenatis x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Venenatis"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-treasonous-ring",
+  "name": "Get Treasonous ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Treasonous ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-fangs-of-venenatis",
+  "name": "Get Fangs of venenatis",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Fangs of venenatis"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-barrows-x10",
+  "name": "Complete Barrows x10",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Barrows"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-barrows-x50",
+  "name": "Complete Barrows x50",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Barrows"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-any-barrows-item",
+  "name": "Get any Barrows item",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ahrim's hood",
+   "Ahrim's robetop",
+   "Ahrim's robeskirt",
+   "Ahrim's staff",
+   "Dharok's helm",
+   "Dharok's platebody",
+   "Dharok's platelegs",
+   "Dharok's greataxe",
+   "Guthan's helm",
+   "Guthan's platebody",
+   "Guthan's chainskirt",
+   "Guthan's warspear",
+   "Karil's coif",
+   "Karil's leathertop",
+   "Karil's leatherskirt",
+   "Karil's crossbow",
+   "Torag's helm",
+   "Torag's platebody",
+   "Torag's platelegs",
+   "Torag's hammers",
+   "Verac's helm",
+   "Verac's brassard",
+   "Verac's plateskirt",
+   "Verac's flail"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-bryophyta-x10",
+  "name": "Kill Bryophyta x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Bryophyta"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "get-bryophyta-s-essence",
+  "name": "Get Bryophyta's essence",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bryophyta's essence"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-obor-x10",
+  "name": "Kill Obor x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Obor"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "get-hill-giant-club",
+  "name": "Get Hill giant club",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hill giant club"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-cerberus-x25",
+  "name": "Kill Cerberus x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Cerberus"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-cerberus-x100",
+  "name": "Kill Cerberus x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Cerberus"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-primordial-crystal",
+  "name": "Get Primordial crystal",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Primordial crystal"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-pegasian-crystal",
+  "name": "Get Pegasian crystal",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Pegasian crystal"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-eternal-crystal",
+  "name": "Get Eternal crystal",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Eternal crystal"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-smouldering-stone",
+  "name": "Get Smouldering stone",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Smouldering stone"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-chaos-elemental-x25",
+  "name": "Kill Chaos Elemental x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Chaos Elemental"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-chaos-fanatic-x25",
+  "name": "Kill Chaos Fanatic x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Chaos Fanatic"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "get-odium-malediction-shard-fanatic",
+  "name": "Get Odium/Malediction shard (Fanatic)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Odium shard 1",
+   "Malediction shard 1"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-crazy-archaeologist-x25",
+  "name": "Kill Crazy Archaeologist x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Crazy Archaeologist"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "get-fedora",
+  "name": "Get Fedora",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Fedora"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-scorpia-x25",
+  "name": "Kill Scorpia x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Scorpia"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "get-odium-malediction-shard-scorpia",
+  "name": "Get Odium/Malediction shard (Scorpia)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Odium shard 3",
+   "Malediction shard 3"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-commander-zilyana-x25",
+  "name": "Kill Commander Zilyana x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Commander Zilyana"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-commander-zilyana-x100",
+  "name": "Kill Commander Zilyana x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Commander Zilyana"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-armadyl-crossbow",
+  "name": "Get Armadyl crossbow",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Armadyl crossbow"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-saradomin-sword",
+  "name": "Get Saradomin sword",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Saradomin sword"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-saradomin-s-light",
+  "name": "Get Saradomin's light",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Saradomin's light"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-saradomin-hilt",
+  "name": "Get Saradomin hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Saradomin hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-general-graardor-x25",
+  "name": "Kill General Graardor x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "General Graardor"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-general-graardor-x100",
+  "name": "Kill General Graardor x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "General Graardor"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-bandos-chestplate",
+  "name": "Get Bandos chestplate",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bandos chestplate"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-bandos-tassets",
+  "name": "Get Bandos tassets",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bandos tassets"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-bandos-boots",
+  "name": "Get Bandos boots",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bandos boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-bandos-hilt",
+  "name": "Get Bandos hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bandos hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-kree-arra-x25",
+  "name": "Kill Kree'arra x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Kree'arra"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-kree-arra-x100",
+  "name": "Kill Kree'arra x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Kree'arra"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-armadyl-helmet",
+  "name": "Get Armadyl helmet",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Armadyl helmet"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-armadyl-chestplate",
+  "name": "Get Armadyl chestplate",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Armadyl chestplate"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-armadyl-chainskirt",
+  "name": "Get Armadyl chainskirt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Armadyl chainskirt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-armadyl-hilt",
+  "name": "Get Armadyl hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Armadyl hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-k-ril-tsutsaroth-x25",
+  "name": "Kill K'ril Tsutsaroth x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "K'ril Tsutsaroth"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-k-ril-tsutsaroth-x100",
+  "name": "Kill K'ril Tsutsaroth x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "K'ril Tsutsaroth"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-staff-of-the-dead",
+  "name": "Get Staff of the dead",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Staff of the dead"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-zamorakian-spear",
+  "name": "Get Zamorakian spear",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Zamorakian spear"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-steam-battlestaff",
+  "name": "Get Steam battlestaff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Steam battlestaff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-zamorak-hilt",
+  "name": "Get Zamorak hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Zamorak hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-godsword-hilt",
+  "name": "Get any Godsword hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Armadyl hilt",
+   "Bandos hilt",
+   "Saradomin hilt",
+   "Zamorak hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-godsword-shard",
+  "name": "Get any Godsword shard",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Godsword shard 1",
+   "Godsword shard 2",
+   "Godsword shard 3"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-nex-x10",
+  "name": "Kill Nex x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Nex"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "kill-nex-x50",
+  "name": "Kill Nex x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Nex"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-torva-piece",
+  "name": "Get Torva piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Torva full helm (damaged)",
+   "Torva platebody (damaged)",
+   "Torva platelegs (damaged)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-zaryte-vambraces",
+  "name": "Get Zaryte vambraces",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Zaryte vambraces"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-nihil-horn",
+  "name": "Get Nihil horn",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Nihil horn"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ancient-hilt",
+  "name": "Get Ancient hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ancient hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-corporeal-beast-x10",
+  "name": "Kill Corporeal Beast x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Corporeal Beast"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "kill-corporeal-beast-x50",
+  "name": "Kill Corporeal Beast x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Corporeal Beast"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-any-sigil",
+  "name": "Get any sigil",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Spectral sigil",
+   "Arcane sigil",
+   "Elysian sigil"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-holy-elixir",
+  "name": "Get Holy elixir",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Holy elixir"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-spirit-shield",
+  "name": "Get Spirit shield",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Spirit shield"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-dagannoth-prime-x25",
+  "name": "Kill Dagannoth Prime x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Dagannoth Prime"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-dagannoth-prime-x100",
+  "name": "Kill Dagannoth Prime x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Dagannoth Prime"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-seers-ring",
+  "name": "Get Seers ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Seers ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-mud-battlestaff",
+  "name": "Get Mud battlestaff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Mud battlestaff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-dagannoth-rex-x25",
+  "name": "Kill Dagannoth Rex x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Dagannoth Rex"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-dagannoth-rex-x100",
+  "name": "Kill Dagannoth Rex x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Dagannoth Rex"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-berserker-ring",
+  "name": "Get Berserker ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Berserker ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-warrior-ring",
+  "name": "Get Warrior ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Warrior ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-dagannoth-supreme-x25",
+  "name": "Kill Dagannoth Supreme x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Dagannoth Supreme"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-dagannoth-supreme-x100",
+  "name": "Kill Dagannoth Supreme x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Dagannoth Supreme"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-archers-ring",
+  "name": "Get Archers ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Archers ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-seercull",
+  "name": "Get Seercull",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Seercull"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-dagannoth-king-ring",
+  "name": "Get any Dagannoth King ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Seers ring",
+   "Berserker ring",
+   "Archers ring",
+   "Warrior ring"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-axe",
+  "name": "Get Dragon axe",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon axe"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-deranged-archaeologist-x25",
+  "name": "Kill Deranged Archaeologist x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Deranged Archaeologist"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-duke-sucellus-x25",
+  "name": "Kill Duke Sucellus x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Duke Sucellus"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-duke-sucellus-x100",
+  "name": "Kill Duke Sucellus x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Duke Sucellus"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-magus-vestige",
+  "name": "Get Magus vestige",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Magus vestige"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-eye-of-the-duke",
+  "name": "Get Eye of the duke",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Eye of the duke"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-chromium-ingot-duke",
+  "name": "Get Chromium ingot (Duke)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Chromium ingot"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-the-leviathan-x25",
+  "name": "Kill The Leviathan x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "The Leviathan"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-the-leviathan-x100",
+  "name": "Kill The Leviathan x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "The Leviathan"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-venator-vestige",
+  "name": "Get Venator vestige",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Venator vestige"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-leviathan-s-lure",
+  "name": "Get Leviathan's lure",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Leviathan's lure"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-the-whisperer-x25",
+  "name": "Kill The Whisperer x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "The Whisperer"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-the-whisperer-x100",
+  "name": "Kill The Whisperer x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "The Whisperer"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-bellator-vestige",
+  "name": "Get Bellator vestige",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bellator vestige"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-siren-s-staff",
+  "name": "Get Siren's staff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Siren's staff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-vardorvis-x25",
+  "name": "Kill Vardorvis x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Vardorvis"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-vardorvis-x100",
+  "name": "Kill Vardorvis x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Vardorvis"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-ultor-vestige",
+  "name": "Get Ultor vestige",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ultor vestige"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-executioner-s-axe-head",
+  "name": "Get Executioner's axe head",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Executioner's axe head"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-vestige",
+  "name": "Get any vestige",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Magus vestige",
+   "Venator vestige",
+   "Bellator vestige",
+   "Ultor vestige"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-dt2-axe-piece-unique",
+  "name": "Get any DT2 axe piece / unique",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Eye of the duke",
+   "Leviathan's lure",
+   "Siren's staff",
+   "Executioner's axe head"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-virtus-piece",
+  "name": "Get Virtus piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Virtus mask",
+   "Virtus robe top",
+   "Virtus robe bottom"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-awakener-s-orb",
+  "name": "Get Awakener's orb",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Awakener's orb"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-giant-mole-x25",
+  "name": "Kill Giant Mole x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Giant Mole"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-giant-mole-x100",
+  "name": "Kill Giant Mole x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Giant Mole"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-mole-claw",
+  "name": "Get Mole claw",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Mole claw"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-mole-skin",
+  "name": "Get Mole skin",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Mole skin"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-grotesque-guardians-x25",
+  "name": "Kill Grotesque Guardians x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Grotesque Guardians"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-grotesque-guardians-x100",
+  "name": "Kill Grotesque Guardians x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Grotesque Guardians"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-granite-maul-gloves-ring",
+  "name": "Get Granite maul / gloves / ring",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Granite maul",
+   "Granite gloves",
+   "Granite ring",
+   "Granite hammer"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-black-tourmaline-core",
+  "name": "Get Black tourmaline core",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Black tourmaline core"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-jar-of-stone",
+  "name": "Get Jar of stone",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Jar of stone"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-hespori-x10",
+  "name": "Kill Hespori x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Hespori"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "get-bottomless-compost-bucket",
+  "name": "Get Bottomless compost bucket",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bottomless compost bucket"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-kalphite-queen-x25",
+  "name": "Kill Kalphite Queen x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Kalphite Queen"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-kalphite-queen-x100",
+  "name": "Kill Kalphite Queen x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Kalphite Queen"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-dragon-chainbody-kq",
+  "name": "Get Dragon chainbody (KQ)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon chainbody"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-kq-head",
+  "name": "Get Kq head",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Kq head"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-king-black-dragon-x25",
+  "name": "Kill King Black Dragon x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "King Black Dragon"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-king-black-dragon-x100",
+  "name": "Kill King Black Dragon x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "King Black Dragon"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-kbd-heads",
+  "name": "Get Kbd heads",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Kbd heads"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-pickaxe",
+  "name": "Get Dragon pickaxe",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon pickaxe"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-draconic-visage",
+  "name": "Get Draconic visage",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Draconic visage"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-kraken-x50",
+  "name": "Kill Kraken x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Kraken"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "kill-kraken-x200",
+  "name": "Kill Kraken x200",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Kraken"
+  ],
+  "amount": 200
+ },
+ {
+  "id": "get-kraken-tentacle",
+  "name": "Get Kraken tentacle",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Kraken tentacle"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-trident-of-the-seas-full",
+  "name": "Get Trident of the seas (full)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Trident of the seas (full)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-thermonuclear-smoke-devil-x25",
+  "name": "Kill Thermonuclear Smoke Devil x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Thermonuclear smoke devil"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-thermonuclear-smoke-devil-x100",
+  "name": "Kill Thermonuclear Smoke Devil x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Thermonuclear smoke devil"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-occult-necklace",
+  "name": "Get Occult necklace",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Occult necklace"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-smoke-battlestaff",
+  "name": "Get Smoke battlestaff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Smoke battlestaff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-the-nightmare-x5",
+  "name": "Kill The Nightmare x5",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Nightmare"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "kill-the-nightmare-x25",
+  "name": "Kill The Nightmare x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Nightmare"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "get-any-nightmare-orb",
+  "name": "Get any Nightmare orb",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Eldritch orb",
+   "Harmonised orb",
+   "Volatile orb"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-inquisitor-s-piece",
+  "name": "Get Inquisitor's piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Inquisitor's great helm",
+   "Inquisitor's hauberk",
+   "Inquisitor's plateskirt",
+   "Inquisitor's mace"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-nightmare-staff",
+  "name": "Get Nightmare staff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Nightmare staff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-phosani-s-nightmare-x5",
+  "name": "Kill Phosani's Nightmare x5",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Phosani's Nightmare"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "kill-phosani-s-nightmare-x25",
+  "name": "Kill Phosani's Nightmare x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Phosani's Nightmare"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-phantom-muspah-x25",
+  "name": "Kill Phantom Muspah x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Phantom Muspah"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-phantom-muspah-x100",
+  "name": "Kill Phantom Muspah x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Phantom Muspah"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-venator-shard",
+  "name": "Get Venator shard",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Venator shard"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ancient-icon",
+  "name": "Get Ancient icon",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ancient icon"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-sarachnis-x25",
+  "name": "Kill Sarachnis x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Sarachnis"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-sarachnis-x100",
+  "name": "Kill Sarachnis x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Sarachnis"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-sarachnis-cudgel",
+  "name": "Get Sarachnis cudgel",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Sarachnis cudgel"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-scurrius-x25",
+  "name": "Kill Scurrius x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Scurrius"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-scurrius-x100",
+  "name": "Kill Scurrius x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Scurrius"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "kill-skotizo-x5",
+  "name": "Kill Skotizo x5",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Skotizo"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "get-dark-claw",
+  "name": "Get Dark claw",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dark claw"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-jar-of-darkness",
+  "name": "Get Jar of darkness",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Jar of darkness"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-tztok-jad-fight-caves-x1",
+  "name": "Kill TzTok-Jad (Fight Caves) x1",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "TzTok-Jad"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-tztok-jad-fight-caves-x3",
+  "name": "Kill TzTok-Jad (Fight Caves) x3",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "TzTok-Jad"
+  ],
+  "amount": 3
+ },
+ {
+  "id": "kill-tzkal-zuk-inferno-x1",
+  "name": "Kill TzKal-Zuk (Inferno) x1",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "TzKal-Zuk"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-sol-heredit-colosseum-x1",
+  "name": "Kill Sol Heredit (Colosseum) x1",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Sol Heredit"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-sol-heredit-colosseum-x5",
+  "name": "Kill Sol Heredit (Colosseum) x5",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Sol Heredit"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "get-sunfire-fanatic-piece",
+  "name": "Get Sunfire fanatic piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Sunfire fanatic helm",
+   "Sunfire fanatic cuirass",
+   "Sunfire fanatic chausses"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-echo-crystal",
+  "name": "Get Echo crystal",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Echo crystal"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-tonalztics-of-ralos",
+  "name": "Get Tonalztics of ralos",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tonalztics of ralos (uncharged)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-vorkath-x50",
+  "name": "Kill Vorkath x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Vorkath"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "kill-vorkath-x200",
+  "name": "Kill Vorkath x200",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Vorkath"
+  ],
+  "amount": 200
+ },
+ {
+  "id": "get-vorkath-s-head",
+  "name": "Get Vorkath's head",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Vorkath's head"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragonbone-necklace",
+  "name": "Get Dragonbone necklace",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragonbone necklace"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-skeletal-visage",
+  "name": "Get Skeletal visage",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Skeletal visage"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-jar-of-decay",
+  "name": "Get Jar of decay",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Jar of decay"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-zulrah-x50",
+  "name": "Kill Zulrah x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Zulrah"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "kill-zulrah-x200",
+  "name": "Kill Zulrah x200",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Zulrah"
+  ],
+  "amount": 200
+ },
+ {
+  "id": "get-tanzanite-fang",
+  "name": "Get Tanzanite fang",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tanzanite fang"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-magic-fang",
+  "name": "Get Magic fang",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Magic fang"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-serpentine-visage",
+  "name": "Get Serpentine visage",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Serpentine visage"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-zulrah-unique",
+  "name": "Get any Zulrah unique",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tanzanite fang",
+   "Magic fang",
+   "Serpentine visage",
+   "Uncut onyx"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-zulrah-mutagen",
+  "name": "Get Zulrah mutagen",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tanzanite mutagen",
+   "Magma mutagen"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-zalcano-x25",
+  "name": "Kill Zalcano x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Zalcano"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "kill-zalcano-x100",
+  "name": "Kill Zalcano x100",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Zalcano"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-crystal-tool-seed",
+  "name": "Get Crystal tool seed",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Crystal tool seed"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-zalcano-shard",
+  "name": "Get Zalcano shard",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Zalcano shard"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-the-gauntlet-x5",
+  "name": "Complete The Gauntlet x5",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Gauntlet"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-the-gauntlet-x25",
+  "name": "Complete The Gauntlet x25",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Gauntlet"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "complete-the-corrupted-gauntlet-x5",
+  "name": "Complete The Corrupted Gauntlet x5",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Corrupted Gauntlet"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-the-corrupted-gauntlet-x25",
+  "name": "Complete The Corrupted Gauntlet x25",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Corrupted Gauntlet"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "get-enhanced-crystal-weapon-seed",
+  "name": "Get Enhanced crystal weapon seed",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Enhanced crystal weapon seed"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-crystal-armour-seed",
+  "name": "Get Crystal armour seed",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Crystal armour seed"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-amoxliatl-x25",
+  "name": "Kill Amoxliatl x25",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Amoxliatl"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "get-glacial-temotli",
+  "name": "Get Glacial temotli",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Glacial temotli"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-the-hueycoatl-x10",
+  "name": "Kill The Hueycoatl x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "The Hueycoatl"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "kill-the-hueycoatl-x50",
+  "name": "Kill The Hueycoatl x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "The Hueycoatl"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-dragon-hunter-wand",
+  "name": "Get Dragon hunter wand",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon hunter wand"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-hueycoatl-hide",
+  "name": "Get Hueycoatl hide",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hueycoatl hide"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-tome-of-earth",
+  "name": "Get Tome of earth",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tome of earth (empty)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-the-royal-titans-x10",
+  "name": "Kill The Royal Titans x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Royal Titans"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "kill-the-royal-titans-x50",
+  "name": "Kill The Royal Titans x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Royal Titans"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-fire-ice-element-staff-crown",
+  "name": "Get Fire/Ice element staff crown",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Fire element staff crown",
+   "Ice element staff crown"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-deadeye-mystic-vigour-prayer-scroll",
+  "name": "Get Deadeye/Mystic vigour prayer scroll",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Deadeye prayer scroll",
+   "Mystic vigour prayer scroll"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-lunar-chest-moons-of-peril-x10",
+  "name": "Complete Lunar Chest (Moons of Peril) x10",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Lunar Chest"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-lunar-chest-moons-of-peril-x50",
+  "name": "Complete Lunar Chest (Moons of Peril) x50",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Lunar Chest"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-any-moons-armour-piece",
+  "name": "Get any Moons armour piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Blood moon helm",
+   "Blood moon chestplate",
+   "Blood moon tassets",
+   "Dual macuahuitl",
+   "Blue moon helm",
+   "Blue moon chestplate",
+   "Blue moon tassets",
+   "Blue moon spear",
+   "Eclipse moon helm",
+   "Eclipse moon chestplate",
+   "Eclipse moon tassets",
+   "Eclipse atlatl"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-yama-x10",
+  "name": "Kill Yama x10",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Yama"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "kill-yama-x50",
+  "name": "Kill Yama x50",
+  "category": "Bosses",
+  "type": "KC",
+  "targets": [
+   "Yama"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-oathplate-piece",
+  "name": "Get Oathplate piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Oathplate helm",
+   "Oathplate chest",
+   "Oathplate legs"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-soulflame-horn",
+  "name": "Get Soulflame horn",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Soulflame horn"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-tempoross-x10",
+  "name": "Complete Tempoross x10",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Tempoross"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-tempoross-x50",
+  "name": "Complete Tempoross x50",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Tempoross"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-fish-barrel",
+  "name": "Get Fish barrel",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Fish barrel"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-big-harpoonfish",
+  "name": "Get Big harpoonfish",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Big harpoonfish"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-tome-of-water",
+  "name": "Get Tome of water",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tome of water (empty)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-harpoon-tempoross",
+  "name": "Get Dragon harpoon (Tempoross)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon harpoon"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-wintertodt-x10",
+  "name": "Complete Wintertodt x10",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Wintertodt"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-wintertodt-x50",
+  "name": "Complete Wintertodt x50",
+  "category": "Minigames",
+  "type": "KC",
+  "targets": [
+   "Wintertodt"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-pyromancer-piece",
+  "name": "Get Pyromancer piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Pyromancer hood",
+   "Pyromancer garb",
+   "Pyromancer robe",
+   "Pyromancer boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-tome-of-fire",
+  "name": "Get Tome of fire",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tome of fire (empty)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-bruma-torch",
+  "name": "Get Bruma torch",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Bruma torch"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-warm-gloves",
+  "name": "Get Warm gloves",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Warm gloves"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-axe-wintertodt",
+  "name": "Get Dragon axe (Wintertodt)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon axe"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-chambers-of-xeric-x5",
+  "name": "Complete Chambers of Xeric x5",
+  "category": "Raids",
+  "type": "KC",
+  "targets": [
+   "Chambers of Xeric"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-chambers-of-xeric-x20",
+  "name": "Complete Chambers of Xeric x20",
+  "category": "Raids",
+  "type": "KC",
+  "targets": [
+   "Chambers of Xeric"
+  ],
+  "amount": 20
+ },
+ {
+  "id": "get-any-cox-purple",
+  "name": "Get any CoX purple",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dexterous prayer scroll",
+   "Arcane prayer scroll",
+   "Twisted buckler",
+   "Dragon hunter crossbow",
+   "Dinh's bulwark",
+   "Ancestral hat",
+   "Ancestral robe top",
+   "Ancestral robe bottom",
+   "Dragon claws",
+   "Elder maul",
+   "Kodai insignia",
+   "Twisted bow"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-claws",
+  "name": "Get Dragon claws",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon claws"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ancestral-piece",
+  "name": "Get Ancestral piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ancestral hat",
+   "Ancestral robe top",
+   "Ancestral robe bottom"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-twisted-bow",
+  "name": "Get Twisted bow",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Twisted bow"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-olmlet",
+  "name": "Get Olmlet",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Olmlet"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-theatre-of-blood-x5",
+  "name": "Complete Theatre of Blood x5",
+  "category": "Raids",
+  "type": "KC",
+  "targets": [
+   "Theatre of Blood"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-theatre-of-blood-x20",
+  "name": "Complete Theatre of Blood x20",
+  "category": "Raids",
+  "type": "KC",
+  "targets": [
+   "Theatre of Blood"
+  ],
+  "amount": 20
+ },
+ {
+  "id": "get-any-tob-purple",
+  "name": "Get any ToB purple",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Avernic defender hilt",
+   "Ghrazi rapier",
+   "Sanguinesti staff (uncharged)",
+   "Justiciar faceguard",
+   "Justiciar chestguard",
+   "Justiciar legguards",
+   "Scythe of vitur (uncharged)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-avernic-defender-hilt",
+  "name": "Get Avernic defender hilt",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Avernic defender hilt"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-justiciar-piece",
+  "name": "Get Justiciar piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Justiciar faceguard",
+   "Justiciar chestguard",
+   "Justiciar legguards"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-tombs-of-amascut-x5",
+  "name": "Complete Tombs of Amascut x5",
+  "category": "Raids",
+  "type": "KC",
+  "targets": [
+   "Tombs of Amascut"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-tombs-of-amascut-x20",
+  "name": "Complete Tombs of Amascut x20",
+  "category": "Raids",
+  "type": "KC",
+  "targets": [
+   "Tombs of Amascut"
+  ],
+  "amount": 20
+ },
+ {
+  "id": "get-any-toa-purple",
+  "name": "Get any ToA purple",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Osmumten's fang",
+   "Lightbearer",
+   "Elidinis' ward",
+   "Masori mask",
+   "Masori body",
+   "Masori chaps",
+   "Tumeken's shadow (uncharged)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-osmumten-s-fang",
+  "name": "Get Osmumten's fang",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Osmumten's fang"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-lightbearer",
+  "name": "Get Lightbearer",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Lightbearer"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-masori-piece",
+  "name": "Get Masori piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Masori mask",
+   "Masori body",
+   "Masori chaps"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-thread-of-elidinis",
+  "name": "Get Thread of elidinis",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Thread of elidinis"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-toa-jewel",
+  "name": "Get any ToA jewel",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Eye of the corruptor",
+   "Jewel of the sun",
+   "Breach of the scarab",
+   "Jewel of amascut"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-abyssal-whip",
+  "name": "Get Abyssal whip",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Abyssal whip"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-abyssal-head",
+  "name": "Get Abyssal head",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Abyssal head"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dark-bow",
+  "name": "Get Dark bow",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dark bow"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-boots",
+  "name": "Get Dragon boots",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-granite-legs",
+  "name": "Get Granite legs",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Granite legs"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-leaf-bladed-battleaxe",
+  "name": "Get Leaf-bladed battleaxe",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Leaf-bladed battleaxe"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-occult-imbued-heart",
+  "name": "Get Occult/Imbued heart",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Imbued heart",
+   "Eternal gem"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-chainbody",
+  "name": "Get Dragon chainbody",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon chainbody"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-full-helm",
+  "name": "Get Dragon full helm",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon full helm"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-draconic-visage-any",
+  "name": "Get Draconic visage (any)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Draconic visage"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-wyvern-visage",
+  "name": "Get Wyvern visage",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Wyvern visage"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-black-mask",
+  "name": "Get Black mask",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Black mask (10)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-basilisk-jaw",
+  "name": "Get Basilisk jaw",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Basilisk jaw"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-drake-s-tooth-or-claw",
+  "name": "Get Drake's tooth or claw",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Drake's tooth",
+   "Drake's claw"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-thrownaxe-knife",
+  "name": "Get Dragon thrownaxe/knife",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon thrownaxe",
+   "Dragon knife"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-brimstone-ring-piece",
+  "name": "Get Brimstone ring piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Hydra's eye",
+   "Hydra's fang",
+   "Hydra's heart"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-uncut-onyx",
+  "name": "Get Uncut onyx",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Uncut onyx"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-mist-battlestaff",
+  "name": "Get Mist battlestaff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Mist battlestaff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dust-battlestaff",
+  "name": "Get Dust battlestaff",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dust battlestaff"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-crystal-shard",
+  "name": "Get Crystal shard",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Crystal shard"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-enhanced-crystal-teleport-seed",
+  "name": "Get Enhanced crystal teleport seed",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Enhanced crystal teleport seed"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-spear",
+  "name": "Get Dragon spear",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon spear"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-med-helm",
+  "name": "Get Dragon med helm",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon med helm"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-shield-left-half",
+  "name": "Get Shield left half",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Shield left half"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-rune-spear",
+  "name": "Get Rune spear",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Rune spear"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-champion-scroll-any",
+  "name": "Get Champion scroll (any)",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Goblin champion scroll",
+   "Imp champion scroll",
+   "Skeleton champion scroll",
+   "Zombie champion scroll",
+   "Giant champion scroll",
+   "Hobgoblin champion scroll",
+   "Ghoul champion scroll",
+   "Earth warrior champion scroll",
+   "Jogre champion scroll",
+   "Lesser demon champion scroll"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-long-or-curved-bone",
+  "name": "Get Long or curved bone",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Long bone",
+   "Curved bone"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ancient-shard",
+  "name": "Get Ancient shard",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ancient shard"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dark-totem-piece",
+  "name": "Get Dark totem piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dark totem base",
+   "Dark totem middle",
+   "Dark totem top"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ancient-ceremonial-piece",
+  "name": "Get Ancient ceremonial piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ancient ceremonial top",
+   "Ancient ceremonial legs",
+   "Ancient ceremonial mask",
+   "Ancient ceremonial gloves",
+   "Ancient ceremonial boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-tormented-synapse",
+  "name": "Get Tormented synapse",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Tormented synapse"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-burning-claw",
+  "name": "Get Burning claw",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Burning claw"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-zombie-axe",
+  "name": "Get Zombie axe",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Zombie axe"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-broken-zombie-helmet",
+  "name": "Get Broken zombie helmet",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Broken zombie helmet"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-brimstone-key",
+  "name": "Get Brimstone key",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Brimstone key"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-larran-s-key",
+  "name": "Get Larran's key",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Larran's key"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-mossy-key",
+  "name": "Get Mossy key",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Mossy key"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-giant-key",
+  "name": "Get Giant key",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Giant key"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-revenant-ether-x1000",
+  "name": "Get Revenant ether x1000",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Revenant ether"
+  ],
+  "amount": 1000
+ },
+ {
+  "id": "get-ancient-emblem-totem-statuette",
+  "name": "Get Ancient emblem/totem/statuette",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Ancient emblem",
+   "Ancient totem",
+   "Ancient statuette",
+   "Ancient medallion",
+   "Ancient effigy",
+   "Ancient relic"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-amulet-of-avarice",
+  "name": "Get Amulet of avarice",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Amulet of avarice"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-revenant-weapon",
+  "name": "Get any revenant weapon",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Craw's bow (u)",
+   "Viggora's chainmace (u)",
+   "Thammaron's sceptre (u)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dagon-hai-piece",
+  "name": "Get Dagon'hai piece",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dagon'hai hat",
+   "Dagon'hai robe top",
+   "Dagon'hai robe bottom"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-dragon-warhammer",
+  "name": "Get Dragon warhammer",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Dragon warhammer"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-earth-hill-giant-big-bones-x50",
+  "name": "Get Earth/Hill giant big bones x50",
+  "category": "Drops",
+  "type": "DROP",
+  "targets": [
+   "Big bones"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "complete-1-beginner-clue",
+  "name": "Complete 1 beginner clue",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Beginner Treasure Trails"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-5-beginner-clues",
+  "name": "Complete 5 beginner clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Beginner Treasure Trails"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-10-beginner-clues",
+  "name": "Complete 10 beginner clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Beginner Treasure Trails"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-1-easy-clue",
+  "name": "Complete 1 easy clue",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Easy Treasure Trails"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-5-easy-clues",
+  "name": "Complete 5 easy clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Easy Treasure Trails"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-10-easy-clues",
+  "name": "Complete 10 easy clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Easy Treasure Trails"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-1-medium-clue",
+  "name": "Complete 1 medium clue",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Medium Treasure Trails"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-5-medium-clues",
+  "name": "Complete 5 medium clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Medium Treasure Trails"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-10-medium-clues",
+  "name": "Complete 10 medium clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Medium Treasure Trails"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-1-hard-clue",
+  "name": "Complete 1 hard clue",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Hard Treasure Trails"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-5-hard-clues",
+  "name": "Complete 5 hard clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Hard Treasure Trails"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-10-hard-clues",
+  "name": "Complete 10 hard clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Hard Treasure Trails"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-1-elite-clue",
+  "name": "Complete 1 elite clue",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Elite Treasure Trails"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-3-elite-clues",
+  "name": "Complete 3 elite clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Elite Treasure Trails"
+  ],
+  "amount": 3
+ },
+ {
+  "id": "complete-5-elite-clues",
+  "name": "Complete 5 elite clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Elite Treasure Trails"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-1-master-clue",
+  "name": "Complete 1 master clue",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Master Treasure Trails"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-3-master-clues",
+  "name": "Complete 3 master clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Master Treasure Trails"
+  ],
+  "amount": 3
+ },
+ {
+  "id": "complete-5-master-clues",
+  "name": "Complete 5 master clues",
+  "category": "Clues",
+  "type": "KC",
+  "targets": [
+   "Master Treasure Trails"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "get-any-3rd-age-item",
+  "name": "Get any 3rd age item",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "3rd age full helmet",
+   "3rd age platebody",
+   "3rd age platelegs",
+   "3rd age plateskirt",
+   "3rd age kiteshield",
+   "3rd age range coif",
+   "3rd age range top",
+   "3rd age range legs",
+   "3rd age vambraces",
+   "3rd age mage hat",
+   "3rd age robe top",
+   "3rd age robe",
+   "3rd age amulet",
+   "3rd age longsword",
+   "3rd age wand",
+   "3rd age bow",
+   "3rd age cloak",
+   "3rd age axe",
+   "3rd age pickaxe",
+   "3rd age druidic robe top",
+   "3rd age druidic robe bottoms",
+   "3rd age druidic staff",
+   "3rd age druidic cloak"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ranger-boots",
+  "name": "Get Ranger boots",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Ranger boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-wizard-boots",
+  "name": "Get Wizard boots",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Wizard boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-holy-sandals",
+  "name": "Get Holy sandals",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Holy sandals"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-god-page",
+  "name": "Get any god page",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Saradomin page 1",
+   "Saradomin page 2",
+   "Saradomin page 3",
+   "Saradomin page 4",
+   "Zamorak page 1",
+   "Zamorak page 2",
+   "Zamorak page 3",
+   "Zamorak page 4",
+   "Guthix page 1",
+   "Guthix page 2",
+   "Guthix page 3",
+   "Guthix page 4"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-bloodhound",
+  "name": "Get Bloodhound",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Bloodhound"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-g-or-t-rune-armour-piece",
+  "name": "Get any (g) or (t) rune armour piece",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Rune full helm (g)",
+   "Rune platebody (g)",
+   "Rune platelegs (g)",
+   "Rune kiteshield (g)",
+   "Rune full helm (t)",
+   "Rune platebody (t)",
+   "Rune platelegs (t)",
+   "Rune kiteshield (t)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ring-of-nature",
+  "name": "Get Ring of nature",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Ring of nature"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ring-of-coins",
+  "name": "Get Ring of coins",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Ring of coins"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-gilded-piece",
+  "name": "Get Gilded piece",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Gilded full helm",
+   "Gilded platebody",
+   "Gilded platelegs",
+   "Gilded plateskirt",
+   "Gilded kiteshield",
+   "Gilded scimitar",
+   "Gilded boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ornament-kit-any-dragon",
+  "name": "Get Ornament kit (any dragon)",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Dragon defender ornament kit",
+   "Dragon platebody ornament kit",
+   "Dragon kiteshield ornament kit",
+   "Dragon full helm ornament kit",
+   "Dragon chainbody ornament kit",
+   "Dragon legs/skirt ornament kit",
+   "Dragon scimitar ornament kit",
+   "Dragon boots ornament kit"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-black-pick-or-bucket-helm-g",
+  "name": "Get Black pick or Bucket helm (g)",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Bucket helm (g)",
+   "Black pickaxe"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ranger-s-tunic",
+  "name": "Get Ranger's tunic",
+  "category": "Clues",
+  "type": "DROP",
+  "targets": [
+   "Ranger's tunic"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "gain-100k-attack-xp",
+  "name": "Gain 100k Attack XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Attack"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-attack-xp",
+  "name": "Gain 250k Attack XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Attack"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-attack-xp",
+  "name": "Gain 500k Attack XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Attack"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-attack-xp",
+  "name": "Gain 1M Attack XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Attack"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-attack-xp",
+  "name": "Gain 2.5M Attack XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Attack"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-strength-xp",
+  "name": "Gain 100k Strength XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Strength"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-strength-xp",
+  "name": "Gain 250k Strength XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Strength"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-strength-xp",
+  "name": "Gain 500k Strength XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Strength"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-strength-xp",
+  "name": "Gain 1M Strength XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Strength"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-strength-xp",
+  "name": "Gain 2.5M Strength XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Strength"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-defence-xp",
+  "name": "Gain 100k Defence XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Defence"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-defence-xp",
+  "name": "Gain 250k Defence XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Defence"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-defence-xp",
+  "name": "Gain 500k Defence XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Defence"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-defence-xp",
+  "name": "Gain 1M Defence XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Defence"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-defence-xp",
+  "name": "Gain 2.5M Defence XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Defence"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-ranged-xp",
+  "name": "Gain 100k Ranged XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Ranged"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-ranged-xp",
+  "name": "Gain 250k Ranged XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Ranged"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-ranged-xp",
+  "name": "Gain 500k Ranged XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Ranged"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-ranged-xp",
+  "name": "Gain 1M Ranged XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Ranged"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-ranged-xp",
+  "name": "Gain 2.5M Ranged XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Ranged"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-prayer-xp",
+  "name": "Gain 100k Prayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Prayer"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-prayer-xp",
+  "name": "Gain 250k Prayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Prayer"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-prayer-xp",
+  "name": "Gain 500k Prayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Prayer"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-prayer-xp",
+  "name": "Gain 1M Prayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Prayer"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-prayer-xp",
+  "name": "Gain 2.5M Prayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Prayer"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-magic-xp",
+  "name": "Gain 100k Magic XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Magic"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-magic-xp",
+  "name": "Gain 250k Magic XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Magic"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-magic-xp",
+  "name": "Gain 500k Magic XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Magic"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-magic-xp",
+  "name": "Gain 1M Magic XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Magic"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-magic-xp",
+  "name": "Gain 2.5M Magic XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Magic"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-runecraft-xp",
+  "name": "Gain 100k Runecraft XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Runecraft"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-runecraft-xp",
+  "name": "Gain 250k Runecraft XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Runecraft"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-runecraft-xp",
+  "name": "Gain 500k Runecraft XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Runecraft"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-runecraft-xp",
+  "name": "Gain 1M Runecraft XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Runecraft"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-runecraft-xp",
+  "name": "Gain 2.5M Runecraft XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Runecraft"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-construction-xp",
+  "name": "Gain 100k Construction XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Construction"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-construction-xp",
+  "name": "Gain 250k Construction XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Construction"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-construction-xp",
+  "name": "Gain 500k Construction XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Construction"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-construction-xp",
+  "name": "Gain 1M Construction XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Construction"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-construction-xp",
+  "name": "Gain 2.5M Construction XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Construction"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-hitpoints-xp",
+  "name": "Gain 100k Hitpoints XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hitpoints"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-hitpoints-xp",
+  "name": "Gain 250k Hitpoints XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hitpoints"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-hitpoints-xp",
+  "name": "Gain 500k Hitpoints XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hitpoints"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-hitpoints-xp",
+  "name": "Gain 1M Hitpoints XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hitpoints"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-hitpoints-xp",
+  "name": "Gain 2.5M Hitpoints XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hitpoints"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-agility-xp",
+  "name": "Gain 100k Agility XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Agility"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-agility-xp",
+  "name": "Gain 250k Agility XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Agility"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-agility-xp",
+  "name": "Gain 500k Agility XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Agility"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-agility-xp",
+  "name": "Gain 1M Agility XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Agility"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-agility-xp",
+  "name": "Gain 2.5M Agility XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Agility"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-herblore-xp",
+  "name": "Gain 100k Herblore XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Herblore"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-herblore-xp",
+  "name": "Gain 250k Herblore XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Herblore"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-herblore-xp",
+  "name": "Gain 500k Herblore XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Herblore"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-herblore-xp",
+  "name": "Gain 1M Herblore XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Herblore"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-herblore-xp",
+  "name": "Gain 2.5M Herblore XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Herblore"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-thieving-xp",
+  "name": "Gain 100k Thieving XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Thieving"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-thieving-xp",
+  "name": "Gain 250k Thieving XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Thieving"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-thieving-xp",
+  "name": "Gain 500k Thieving XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Thieving"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-thieving-xp",
+  "name": "Gain 1M Thieving XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Thieving"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-thieving-xp",
+  "name": "Gain 2.5M Thieving XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Thieving"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-crafting-xp",
+  "name": "Gain 100k Crafting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Crafting"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-crafting-xp",
+  "name": "Gain 250k Crafting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Crafting"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-crafting-xp",
+  "name": "Gain 500k Crafting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Crafting"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-crafting-xp",
+  "name": "Gain 1M Crafting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Crafting"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-crafting-xp",
+  "name": "Gain 2.5M Crafting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Crafting"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-fletching-xp",
+  "name": "Gain 100k Fletching XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fletching"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-fletching-xp",
+  "name": "Gain 250k Fletching XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fletching"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-fletching-xp",
+  "name": "Gain 500k Fletching XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fletching"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-fletching-xp",
+  "name": "Gain 1M Fletching XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fletching"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-fletching-xp",
+  "name": "Gain 2.5M Fletching XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fletching"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-slayer-xp",
+  "name": "Gain 100k Slayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Slayer"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-slayer-xp",
+  "name": "Gain 250k Slayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Slayer"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-slayer-xp",
+  "name": "Gain 500k Slayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Slayer"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-slayer-xp",
+  "name": "Gain 1M Slayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Slayer"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-slayer-xp",
+  "name": "Gain 2.5M Slayer XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Slayer"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-hunter-xp",
+  "name": "Gain 100k Hunter XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hunter"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-hunter-xp",
+  "name": "Gain 250k Hunter XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hunter"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-hunter-xp",
+  "name": "Gain 500k Hunter XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hunter"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-hunter-xp",
+  "name": "Gain 1M Hunter XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hunter"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-hunter-xp",
+  "name": "Gain 2.5M Hunter XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Hunter"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-mining-xp",
+  "name": "Gain 100k Mining XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Mining"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-mining-xp",
+  "name": "Gain 250k Mining XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Mining"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-mining-xp",
+  "name": "Gain 500k Mining XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Mining"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-mining-xp",
+  "name": "Gain 1M Mining XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Mining"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-mining-xp",
+  "name": "Gain 2.5M Mining XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Mining"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-smithing-xp",
+  "name": "Gain 100k Smithing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Smithing"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-smithing-xp",
+  "name": "Gain 250k Smithing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Smithing"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-smithing-xp",
+  "name": "Gain 500k Smithing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Smithing"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-smithing-xp",
+  "name": "Gain 1M Smithing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Smithing"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-smithing-xp",
+  "name": "Gain 2.5M Smithing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Smithing"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-fishing-xp",
+  "name": "Gain 100k Fishing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fishing"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-fishing-xp",
+  "name": "Gain 250k Fishing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fishing"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-fishing-xp",
+  "name": "Gain 500k Fishing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fishing"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-fishing-xp",
+  "name": "Gain 1M Fishing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fishing"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-fishing-xp",
+  "name": "Gain 2.5M Fishing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Fishing"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-cooking-xp",
+  "name": "Gain 100k Cooking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Cooking"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-cooking-xp",
+  "name": "Gain 250k Cooking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Cooking"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-cooking-xp",
+  "name": "Gain 500k Cooking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Cooking"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-cooking-xp",
+  "name": "Gain 1M Cooking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Cooking"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-cooking-xp",
+  "name": "Gain 2.5M Cooking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Cooking"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-firemaking-xp",
+  "name": "Gain 100k Firemaking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Firemaking"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-firemaking-xp",
+  "name": "Gain 250k Firemaking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Firemaking"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-firemaking-xp",
+  "name": "Gain 500k Firemaking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Firemaking"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-firemaking-xp",
+  "name": "Gain 1M Firemaking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Firemaking"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-firemaking-xp",
+  "name": "Gain 2.5M Firemaking XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Firemaking"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-woodcutting-xp",
+  "name": "Gain 100k Woodcutting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Woodcutting"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-woodcutting-xp",
+  "name": "Gain 250k Woodcutting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Woodcutting"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-woodcutting-xp",
+  "name": "Gain 500k Woodcutting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Woodcutting"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-woodcutting-xp",
+  "name": "Gain 1M Woodcutting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Woodcutting"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-woodcutting-xp",
+  "name": "Gain 2.5M Woodcutting XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Woodcutting"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-farming-xp",
+  "name": "Gain 100k Farming XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Farming"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-farming-xp",
+  "name": "Gain 250k Farming XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Farming"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-farming-xp",
+  "name": "Gain 500k Farming XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Farming"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-farming-xp",
+  "name": "Gain 1M Farming XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Farming"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-farming-xp",
+  "name": "Gain 2.5M Farming XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Farming"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-100k-sailing-xp",
+  "name": "Gain 100k Sailing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Sailing"
+  ],
+  "amount": 100000
+ },
+ {
+  "id": "gain-250k-sailing-xp",
+  "name": "Gain 250k Sailing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Sailing"
+  ],
+  "amount": 250000
+ },
+ {
+  "id": "gain-500k-sailing-xp",
+  "name": "Gain 500k Sailing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Sailing"
+  ],
+  "amount": 500000
+ },
+ {
+  "id": "gain-1m-sailing-xp",
+  "name": "Gain 1M Sailing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Sailing"
+  ],
+  "amount": 1000000
+ },
+ {
+  "id": "gain-2-5m-sailing-xp",
+  "name": "Gain 2.5M Sailing XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Sailing"
+  ],
+  "amount": 2500000
+ },
+ {
+  "id": "gain-5m-total-xp",
+  "name": "Gain 5M total XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Overall"
+  ],
+  "amount": 5000000
+ },
+ {
+  "id": "gain-10m-total-xp",
+  "name": "Gain 10M total XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Overall"
+  ],
+  "amount": 10000000
+ },
+ {
+  "id": "gain-25m-total-xp",
+  "name": "Gain 25M total XP",
+  "category": "Skilling",
+  "type": "XP",
+  "targets": [
+   "Overall"
+  ],
+  "amount": 25000000
+ },
+ {
+  "id": "get-any-skilling-pet",
+  "name": "Get any skilling pet",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "You have a funny feeling like you",
+   "You feel something weird sneaking into your backpack"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "find-1-clue-while-skilling",
+  "name": "Find 1 clue while skilling",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "You have a sneaking suspicion"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "find-5-clues-while-skilling",
+  "name": "Find 5 clues while skilling",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "You have a sneaking suspicion"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "find-10-clues-while-skilling",
+  "name": "Find 10 clues while skilling",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "You have a sneaking suspicion"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "receive-a-level-up-in-any-skill",
+  "name": "Receive a level-up in any skill",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "Congratulations, you've just advanced"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "receive-10-level-ups",
+  "name": "Receive 10 level-ups",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "Congratulations, you've just advanced"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "receive-25-level-ups",
+  "name": "Receive 25 level-ups",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "Congratulations, you've just advanced"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "reach-a-99-in-any-skill",
+  "name": "Reach a 99 in any skill",
+  "category": "Skilling",
+  "type": "CHAT",
+  "targets": [
+   "You are now level 99."
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-pet",
+  "name": "Get any pet",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "You have a funny feeling like you",
+   "You feel something weird sneaking into your backpack"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-a-pet-would-have-been-followed-counts",
+  "name": "Get a pet (would-have-been-followed counts)",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "You have a funny feeling like you",
+   "You feel something weird sneaking into your backpack",
+   "You have a funny feeling like you would have been followed"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "fill-1-new-collection-log-slot",
+  "name": "Fill 1 new collection log slot",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "New item added to your collection log"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "fill-5-new-collection-log-slots",
+  "name": "Fill 5 new collection log slots",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "New item added to your collection log"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "fill-10-new-collection-log-slots",
+  "name": "Fill 10 new collection log slots",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "New item added to your collection log"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "fill-25-new-collection-log-slots",
+  "name": "Fill 25 new collection log slots",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "New item added to your collection log"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "fill-50-new-collection-log-slots",
+  "name": "Fill 50 new collection log slots",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "New item added to your collection log"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "kill-1-superior-slayer-monster",
+  "name": "Kill 1 superior slayer monster",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "A superior foe has appeared"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "kill-5-superior-slayer-monsters",
+  "name": "Kill 5 superior slayer monsters",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "A superior foe has appeared"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "kill-10-superior-slayer-monsters",
+  "name": "Kill 10 superior slayer monsters",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "A superior foe has appeared"
+  ],
+  "amount": 10
+ },
+ {
+  "id": "complete-5-slayer-tasks",
+  "name": "Complete 5 slayer tasks",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "You have completed your task!"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-25-slayer-tasks",
+  "name": "Complete 25 slayer tasks",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "You have completed your task!"
+  ],
+  "amount": 25
+ },
+ {
+  "id": "complete-50-slayer-tasks",
+  "name": "Complete 50 slayer tasks",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "You have completed your task!"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "complete-1-combat-achievement-task",
+  "name": "Complete 1 combat achievement task",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "combat task:"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "complete-5-combat-achievement-tasks",
+  "name": "Complete 5 combat achievement tasks",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "combat task:"
+  ],
+  "amount": 5
+ },
+ {
+  "id": "complete-an-achievement-diary",
+  "name": "Complete an achievement diary",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "You have completed all of the"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-1-valuable-drop-over-your-threshold",
+  "name": "Get 1 valuable drop (over your threshold)",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "Valuable drop:"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-3-valuable-drops-over-your-threshold",
+  "name": "Get 3 valuable drops (over your threshold)",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "Valuable drop:"
+  ],
+  "amount": 3
+ },
+ {
+  "id": "die-to-a-boss-we-ve-all-been-there",
+  "name": "Die to a boss (we've all been there)",
+  "category": "Misc",
+  "type": "CHAT",
+  "targets": [
+   "Oh dear, you are dead!"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "clan-photo-at-the-grand-exchange",
+  "name": "Clan photo at the Grand Exchange",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "clan-group-boss-kill-5-members",
+  "name": "Clan group boss kill (5+ members)",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "do-a-mass-wintertodt-with-the-clan",
+  "name": "Do a mass Wintertodt with the clan",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-drop-worth-10m",
+  "name": "Get a drop worth 10M+",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-drop-worth-50m",
+  "name": "Get a drop worth 50M+",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-drop-worth-100m",
+  "name": "Get a drop worth 100M+",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "win-a-castle-wars-game",
+  "name": "Win a Castle Wars game",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "win-a-soul-wars-game",
+  "name": "Win a Soul Wars game",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "win-a-last-man-standing-game",
+  "name": "Win a Last Man Standing game",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-fight-caves-run-with-a-pure",
+  "name": "Complete a Fight Caves run with a pure",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-hallowed-sepulchre-floor-5",
+  "name": "Complete a Hallowed Sepulchre floor 5",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-full-graceful-set",
+  "name": "Get a full Graceful set",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-mahogany-homes-contract-expert",
+  "name": "Complete a Mahogany Homes contract (expert)",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-golden-tench",
+  "name": "Get a Golden tench",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "gnome-restaurant-deliver-10-orders",
+  "name": "Gnome restaurant: deliver 10 orders",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-the-fire-cape",
+  "name": "Get the Fire cape",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-the-infernal-cape",
+  "name": "Get the Infernal cape",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-quiver-colosseum",
+  "name": "Get a Quiver (Colosseum)",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-guardians-of-the-rift-game-with-500-energy",
+  "name": "Complete a Guardians of the Rift game with 500+ energy",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "screenshot-a-99-or-max-cape",
+  "name": "Screenshot a 99 or max cape",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "hit-100-damage-in-one-attack",
+  "name": "Hit 100+ damage in one attack",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "trade-a-clan-member-a-gift",
+  "name": "Trade a clan member a gift",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-quest",
+  "name": "Complete a quest",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-barbarian-assault-wave-10",
+  "name": "Complete a Barbarian Assault wave 10",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-a-penance-pet",
+  "name": "Get a Penance pet",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "complete-a-pest-control-game-veteran-boat",
+  "name": "Complete a Pest Control game (veteran boat)",
+  "category": "Misc",
+  "type": "MANUAL",
+  "targets": [],
+  "amount": 1
+ },
+ {
+  "id": "get-abyssal-protector-raiments-of-the-eye-piece",
+  "name": "Get Abyssal protector / Raiments of the eye piece",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Abyssal protector",
+   "Hat of the eye",
+   "Robe top of the eye",
+   "Robe bottoms of the eye",
+   "Boots of the eye"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-abyssal-needle-or-lantern",
+  "name": "Get Abyssal needle or lantern",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Abyssal needle",
+   "Abyssal lantern"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-any-tome-fire-water-earth",
+  "name": "Get any Tome (fire/water/earth)",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Tome of fire (empty)",
+   "Tome of water (empty)",
+   "Tome of earth (empty)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-rogue-outfit-piece",
+  "name": "Get Rogue outfit piece",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Rogue mask",
+   "Rogue top",
+   "Rogue trousers",
+   "Rogue gloves",
+   "Rogue boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-angler-outfit-piece",
+  "name": "Get Angler outfit piece",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Angler hat",
+   "Angler top",
+   "Angler waders",
+   "Angler boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-lumberjack-outfit-piece",
+  "name": "Get Lumberjack outfit piece",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Lumberjack hat",
+   "Lumberjack top",
+   "Lumberjack legs",
+   "Lumberjack boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-prospector-outfit-piece",
+  "name": "Get Prospector outfit piece",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Prospector helmet",
+   "Prospector jacket",
+   "Prospector legs",
+   "Prospector boots"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-hallowed-mark-x100",
+  "name": "Get Hallowed mark x100",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Hallowed mark"
+  ],
+  "amount": 100
+ },
+ {
+  "id": "get-ring-of-endurance",
+  "name": "Get Ring of endurance",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Ring of endurance (uncharged)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-strange-old-lockpick",
+  "name": "Get Strange old lockpick",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Strange old lockpick (full)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-mysterious-emblem",
+  "name": "Get Mysterious emblem",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Mysterious emblem (tier 1)"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-ancient-sceptre-piece",
+  "name": "Get Ancient sceptre piece",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Ancient sceptre"
+  ],
+  "amount": 1
+ },
+ {
+  "id": "get-soaked-page-x50",
+  "name": "Get Soaked page x50",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Soaked page"
+  ],
+  "amount": 50
+ },
+ {
+  "id": "get-golden-scarab-or-amulet-of-the-corruptor",
+  "name": "Get Golden scarab or Amulet of the Corruptor",
+  "category": "Minigames",
+  "type": "DROP",
+  "targets": [
+   "Eye of the corruptor"
+  ],
+  "amount": 1
+ }
+]
