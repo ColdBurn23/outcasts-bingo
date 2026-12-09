@@ -92,6 +92,10 @@ class ClanBingoPanel extends PluginPanel
 	private final JPanel boardContent = new JPanel();
 	private final JPanel teamsContent = new JPanel();
 	private final JLabel clockLabel = new JLabel();
+	/** Ticks the countdown once a second. */
+	private final javax.swing.Timer clock = new javax.swing.Timer(1000, e -> tickClock(System.currentTimeMillis()));
+	/** Which part of the timeframe the board was last drawn in (before / during / after). */
+	private int drawnPhase = -1;
 	private final JLabel statusLabel = new JLabel();
 
 	// Picker
@@ -140,6 +144,13 @@ class ClanBingoPanel extends PluginPanel
 		root.add(buildPicker(), PICKER_VIEW);
 		root.add(scroll(teamsContent), TEAMS_VIEW);
 		add(root, BorderLayout.CENTER);
+		clock.start();
+	}
+
+	/** Stops the countdown timer; call when the panel goes away. */
+	void dispose()
+	{
+		clock.stop();
 	}
 
 	private static JScrollPane scroll(JPanel content)
@@ -208,7 +219,8 @@ class ClanBingoPanel extends PluginPanel
 		statusLabel.setText(v.getStatus() == null || v.getStatus().isEmpty() ? "" : wrap(esc(v.getStatus()), textWidth));
 		statusLabel.setForeground(v.isStatusError() ? new Color(255, 120, 100) : new Color(140, 210, 140));
 		tickClock(v.getNow());
-		String sig = signature(v);
+		drawnPhase = phase(v.getBoard(), v.getNow());
+		String sig = signature(v) + '|' + drawnPhase;
 		if (sig.equals(lastSignature))
 		{
 			return; // nothing on the board changed; don't rebuild (it would close open menus)
@@ -238,6 +250,11 @@ class ClanBingoPanel extends PluginPanel
 		return sb.toString();
 	}
 
+	private static int phase(Board b, long now)
+	{
+		return !b.started(now) ? 0 : b.ended(now) ? 2 : 1;
+	}
+
 	/** Updates the countdown without rebuilding the panel. */
 	void tickClock(long now)
 	{
@@ -246,6 +263,12 @@ class ClanBingoPanel extends PluginPanel
 			return;
 		}
 		Board b = view.getBoard();
+		if (drawnPhase >= 0 && phase(b, now) != drawnPhase)
+		{
+			// The bingo just started or ended: redraw so the lock note and status update.
+			drawnPhase = phase(b, now);
+			plugin.refreshPanels();
+		}
 		if (!b.started(now))
 		{
 			clockLabel.setText("Starts in " + duration(b.getStartMillis() - now));
@@ -1377,11 +1400,13 @@ class ClanBingoPanel extends PluginPanel
 
 	private static String duration(long ms)
 	{
-		long m = Math.max(0, ms) / 60_000;
-		long d = m / (60 * 24);
-		long h = (m / 60) % 24;
-		long min = m % 60;
-		return (d > 0 ? d + "d " : "") + (d > 0 || h > 0 ? h + "h " : "") + min + "m";
+		long sec = (Math.max(0, ms) + 999) / 1000;
+		long d = sec / 86_400;
+		long h = (sec / 3600) % 24;
+		long min = (sec / 60) % 60;
+		long s = sec % 60;
+		return (d > 0 ? d + "d " : "") + (d > 0 || h > 0 ? h + "h " : "") + (d > 0 || h > 0 || min > 0 ? min + "m " : "")
+			+ String.format("%02ds", s);
 	}
 
 	private static LocalDateTime local(long millis)

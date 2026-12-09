@@ -203,6 +203,8 @@ public class ClanBingoPlugin extends Plugin
 		}
 		clientToolbar.removeNavigation(navButton);
 		navButton = null;
+		ClanBingoPanel old = panel;
+		SwingUtilities.invokeLater(old::dispose);
 		panel = null;
 		SwingUtilities.invokeLater(this::closePopout);
 		lastXp.clear();
@@ -1410,6 +1412,10 @@ public class ClanBingoPlugin extends Plugin
 			@Override
 			public void windowClosed(java.awt.event.WindowEvent e)
 			{
+				if (popoutPanel != null)
+				{
+					popoutPanel.dispose();
+				}
 				popoutFrame = null;
 				popoutPanel = null;
 			}
@@ -1424,10 +1430,20 @@ public class ClanBingoPlugin extends Plugin
 	{
 		if (popoutFrame != null)
 		{
+			if (popoutPanel != null)
+			{
+				popoutPanel.dispose();
+			}
 			popoutFrame.dispose();
 			popoutFrame = null;
 			popoutPanel = null;
 		}
+	}
+
+	/** Redraws the panels (any thread). */
+	void refreshPanels()
+	{
+		refresh();
 	}
 
 	private void refresh()
