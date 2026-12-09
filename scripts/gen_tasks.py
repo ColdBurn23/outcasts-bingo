@@ -318,7 +318,7 @@ add("Skilling", "Reach a 99 in any skill", "CHAT", ["You are now level 99."], 1,
 
 # ---- Misc / pets / collection log ----
 add("Misc", "Get any pet", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack"], 1, "Heron")
-add("Misc", "Get a pet (would-have-been-followed counts)", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack", "You have a funny feeling like you would have been followed"])
+add("Misc", "Get a pet (would-have-been-followed counts)", "CHAT", ["You have a funny feeling like you", "You feel something weird sneaking into your backpack", "You have a funny feeling like you would have been followed"], 1, "Heron")
 for n in [1, 5, 10, 25, 50]:
     add("Misc", f"Fill {n} new collection log slot{'s' if n > 1 else ''}", "CHAT", ["New item added to your collection log"], n, "Collection log")
 for n in [1, 5, 10]:
@@ -326,27 +326,33 @@ for n in [1, 5, 10]:
 for n in [5, 25, 50]:
     add("Misc", f"Complete {n} slayer task{'s' if n > 1 else ''}", "CHAT", ["You have completed your task!"], n, "Enchanted gem")
 for n in [1, 5]:
-    add("Misc", f"Complete {n} combat achievement task{'s' if n > 1 else ''}", "CHAT", ["combat task:"], n)
-add("Misc", "Complete an achievement diary", "CHAT", ["You have completed all of the"], 1)
+    add("Misc", f"Complete {n} combat achievement task{'s' if n > 1 else ''}", "CHAT", ["combat task:"], n, "Ghommal's hilt 1" if n == 1 else "Ghommal's hilt 2")
+add("Misc", "Complete an achievement diary", "CHAT", ["You have completed all of the"], 1, "Achievement diary cape")
 for n in [1, 3]:
-    add("Misc", f"Get {n} valuable drop{'s' if n > 1 else ''} (over your threshold)", "CHAT", ["Valuable drop:"], n)
-add("Misc", "Die to a boss (we've all been there)", "CHAT", ["Oh dear, you are dead!"], 1)
+    add("Misc", f"Get {n} valuable drop{'s' if n > 1 else ''} (over your threshold)", "CHAT", ["Valuable drop:"], n, "Coins")
+add("Misc", "Die to a boss (we've all been there)", "CHAT", ["Oh dear, you are dead!"], 1, "Skull")
 
+# (category, task name, picture item)
 MANUAL = [
-    ("Misc", "Clan photo at the Grand Exchange"), ("Misc", "Clan group boss kill (5+ members)"),
-    ("Misc", "Do a mass Wintertodt with the clan"), ("Misc", "Get a drop worth 10M+"), ("Misc", "Get a drop worth 50M+"),
-    ("Misc", "Get a drop worth 100M+"), ("Misc", "Win a Castle Wars game"), ("Misc", "Win a Soul Wars game"),
-    ("Misc", "Win a Last Man Standing game"), ("Misc", "Complete a Fight Caves run with a pure"),
-    ("Misc", "Complete a Hallowed Sepulchre floor 5"), ("Misc", "Get a full Graceful set"),
-    ("Misc", "Complete a Mahogany Homes contract (expert)"), ("Misc", "Get a Golden tench"),
-    ("Misc", "Gnome restaurant: deliver 10 orders"), ("Misc", "Get the Fire cape"), ("Misc", "Get the Infernal cape"),
-    ("Misc", "Get a Quiver (Colosseum)"), ("Misc", "Complete a Guardians of the Rift game with 500+ energy"),
-    ("Misc", "Screenshot a 99 or max cape"), ("Misc", "Hit 100+ damage in one attack"),
-    ("Misc", "Trade a clan member a gift"), ("Misc", "Complete a quest"), ("Misc", "Complete a Barbarian Assault wave 10"),
-    ("Misc", "Get a Penance pet"), ("Misc", "Complete a Pest Control game (veteran boat)"),
+    ("Misc", "Clan photo at the Grand Exchange", "Clan vexillum"),
+    ("Misc", "Clan group boss kill (5+ members)", "Elysian spirit shield"),
+    ("Misc", "Do a mass Wintertodt with the clan", "Bruma torch"),
+    ("Misc", "Get a drop worth 10M+", "Old school bond"), ("Misc", "Get a drop worth 50M+", "Dragon claws"),
+    ("Misc", "Get a drop worth 100M+", "Twisted bow"), ("Misc", "Win a Castle Wars game", "Decorative sword"),
+    ("Misc", "Win a Soul Wars game", "Soul cape"), ("Misc", "Win a Last Man Standing game", "Bloody key"),
+    ("Misc", "Complete a Fight Caves run with a pure", "Fire cape"),
+    ("Misc", "Complete a Hallowed Sepulchre floor 5", "Hallowed mark"), ("Misc", "Get a full Graceful set", "Graceful hood"),
+    ("Misc", "Complete a Mahogany Homes contract (expert)", "Amy's saw"), ("Misc", "Get a Golden tench", "Golden tench"),
+    ("Misc", "Gnome restaurant: deliver 10 orders", "Aluft aloft box"), ("Misc", "Get the Fire cape", "Fire cape"),
+    ("Misc", "Get the Infernal cape", "Infernal cape"), ("Misc", "Get a Quiver (Colosseum)", "Dizana's quiver"),
+    ("Misc", "Complete a Guardians of the Rift game with 500+ energy", "Catalytic guardian stone"),
+    ("Misc", "Screenshot a 99 or max cape", "Max cape"), ("Misc", "Hit 100+ damage in one attack", "Granite maul"),
+    ("Misc", "Trade a clan member a gift", "Cake"), ("Misc", "Complete a quest", "Quest point cape"),
+    ("Misc", "Complete a Barbarian Assault wave 10", "Fighter torso"), ("Misc", "Get a Penance pet", "Pet penance queen"),
+    ("Misc", "Complete a Pest Control game (veteran boat)", "Void knight top"),
 ]
-for cat, name in MANUAL:
-    add(cat, name, "MANUAL", [], 1)
+for cat, name, icon in MANUAL:
+    add(cat, name, "MANUAL", [], 1, icon)
 
 # ---- Minigame loot ----
 MINIGAME_DROPS = {

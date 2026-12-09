@@ -5281,7 +5281,8 @@
    "You feel something weird sneaking into your backpack",
    "You have a funny feeling like you would have been followed"
   ],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 13320
  },
  {
   "id": "fill-1-new-collection-log-slot",
@@ -5412,7 +5413,8 @@
   "targets": [
    "combat task:"
   ],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 25926
  },
  {
   "id": "complete-5-combat-achievement-tasks",
@@ -5422,7 +5424,8 @@
   "targets": [
    "combat task:"
   ],
-  "amount": 5
+  "amount": 5,
+  "iconItemId": 25928
  },
  {
   "id": "complete-an-achievement-diary",
@@ -5432,7 +5435,8 @@
   "targets": [
    "You have completed all of the"
   ],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 19476
  },
  {
   "id": "get-1-valuable-drop-over-your-threshold",
@@ -5442,7 +5446,8 @@
   "targets": [
    "Valuable drop:"
   ],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 617
  },
  {
   "id": "get-3-valuable-drops-over-your-threshold",
@@ -5452,7 +5457,8 @@
   "targets": [
    "Valuable drop:"
   ],
-  "amount": 3
+  "amount": 3,
+  "iconItemId": 617
  },
  {
   "id": "die-to-a-boss-we-ve-all-been-there",
@@ -5462,7 +5468,8 @@
   "targets": [
    "Oh dear, you are dead!"
   ],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 964
  },
  {
   "id": "clan-photo-at-the-grand-exchange",
@@ -5470,7 +5477,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 25721
  },
  {
   "id": "clan-group-boss-kill-5-members",
@@ -5478,7 +5486,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 12817
  },
  {
   "id": "do-a-mass-wintertodt-with-the-clan",
@@ -5486,7 +5495,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 20720
  },
  {
   "id": "get-a-drop-worth-10m",
@@ -5494,7 +5504,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 13190
  },
  {
   "id": "get-a-drop-worth-50m",
@@ -5502,7 +5513,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 13652
  },
  {
   "id": "get-a-drop-worth-100m",
@@ -5510,7 +5522,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 20997
  },
  {
   "id": "win-a-castle-wars-game",
@@ -5518,7 +5531,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 4068
  },
  {
   "id": "win-a-soul-wars-game",
@@ -5526,7 +5540,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 25344
  },
  {
   "id": "win-a-last-man-standing-game",
@@ -5534,7 +5549,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 20526
  },
  {
   "id": "complete-a-fight-caves-run-with-a-pure",
@@ -5542,7 +5558,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 6570
  },
  {
   "id": "complete-a-hallowed-sepulchre-floor-5",
@@ -5550,7 +5567,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 24711
  },
  {
   "id": "get-a-full-graceful-set",
@@ -5558,7 +5576,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 11850
  },
  {
   "id": "complete-a-mahogany-homes-contract-expert",
@@ -5566,7 +5585,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 24880
  },
  {
   "id": "get-a-golden-tench",
@@ -5574,7 +5594,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 22840
  },
  {
   "id": "gnome-restaurant-deliver-10-orders",
@@ -5582,7 +5603,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 9477
  },
  {
   "id": "get-the-fire-cape",
@@ -5590,7 +5612,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 6570
  },
  {
   "id": "get-the-infernal-cape",
@@ -5598,7 +5621,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 21295
  },
  {
   "id": "get-a-quiver-colosseum",
@@ -5606,7 +5630,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 28951
  },
  {
   "id": "complete-a-guardians-of-the-rift-game-with-500-energy",
@@ -5614,7 +5639,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 26880
  },
  {
   "id": "screenshot-a-99-or-max-cape",
@@ -5622,7 +5648,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 13280
  },
  {
   "id": "hit-100-damage-in-one-attack",
@@ -5630,7 +5657,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 4153
  },
  {
   "id": "trade-a-clan-member-a-gift",
@@ -5638,7 +5666,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 1891
  },
  {
   "id": "complete-a-quest",
@@ -5646,7 +5675,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 9813
  },
  {
   "id": "complete-a-barbarian-assault-wave-10",
@@ -5654,7 +5684,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 10551
  },
  {
   "id": "get-a-penance-pet",
@@ -5662,7 +5693,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 12703
  },
  {
   "id": "complete-a-pest-control-game-veteran-boat",
@@ -5670,7 +5702,8 @@
   "category": "Misc",
   "type": "MANUAL",
   "targets": [],
-  "amount": 1
+  "amount": 1,
+  "iconItemId": 8839
  },
  {
   "id": "get-abyssal-protector-raiments-of-the-eye-piece",
