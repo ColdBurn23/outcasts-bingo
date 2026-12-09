@@ -124,7 +124,7 @@ class ClanBingoPanel extends PluginPanel
 		super(false);
 		this.popout = popout;
 		this.contentWidth = popout ? POPOUT_WIDTH : PANEL_WIDTH - 10;
-		this.textWidth = contentWidth - 40;
+		this.textWidth = contentWidth - 64;
 		this.plugin = plugin;
 		this.library = library;
 		this.itemManager = itemManager;
@@ -520,7 +520,7 @@ class ClanBingoPanel extends PluginPanel
 		row.add(icon, BorderLayout.WEST);
 		JPanel right = new JPanel(new BorderLayout(0, 2));
 		right.setOpaque(false);
-		JLabel name = new JLabel(wrap(esc((sq.getIndex() + 1) + ". " + sq.getTask().getName()), textWidth - 40));
+		JLabel name = new JLabel(wrap(esc((sq.getIndex() + 1) + ". " + sq.getTask().getName()), textWidth - 24));
 		name.setForeground(sq.isCompleted() ? DONE_EDGE : Color.WHITE);
 		right.add(name, BorderLayout.NORTH);
 		JProgressBar bar = new JProgressBar(0, 100);
