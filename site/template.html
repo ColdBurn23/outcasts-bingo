@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OSRS Outcasts Bingo</title>
+<meta name="description" content="Live clan bingo for Old School RuneScape: watch XP, kills, drops and team scores update in real time from the OSRS Outcasts Bingo RuneLite plugin.">
+<meta property="og:title" content="OSRS Outcasts Bingo"><meta property="og:description" content="Live clan bingo board: XP, kills, drops and team scores in real time.">
+<meta name="theme-color" content="#2a241d"><link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style id="css">
+/* VOICE: a clan event board, lively but tidy, like a well-kept clan hall notice.
+   IDEA: the in-game interface: carved stone panels, gold lettering, item icons in slots.
+   PICTURE: the bingo board itself, big, at the top.
+   COLOUR and TYPE: stone brown ground, gold and OSRS orange accents, green for done; Cinzel titles, Source Sans 3 body.
+   LAYOUT: board left with standings beside it, teams and sharing below; stacks under 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e8dcc2,#1b1814);--panel:light-dark(#f6eedb,#2a241d);--panel2:light-dark(#efe3c8,#221d17);
+--edge:light-dark(#b49a6a,#4d3f2c);--ink:light-dark(#2b2118,#f1e6d0);--mute:light-dark(#6d5b45,#b5a48a);
+--gold:light-dark(#8a5a00,#ffd54f);--orange:#ff981f;--done:#2e7d32;--doneE:#4caf50;--start:light-dark(#f3d48c,#7a5a14);--startE:#c58a1e;
+--pend:light-dark(#cfe0f5,#28466e);--pendE:#90caf9;--sq:light-dark(#fbf6ea,#3a332a);--sqE:light-dark(#c9b48a,#16130f);--bad:light-dark(#a3261b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;color:var(--gold);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(28px,4.5vw,44px)}h2{font-size:22px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--edge);background:var(--panel2);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--orange)}button:focus-visible,input:focus-visible,select:focus-visible,.cell:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button.pri{background:var(--orange);border-color:var(--orange);color:#1b1206}button.sm{min-height:36px;padding:0 10px;font-size:15px}
+button:disabled{opacity:.45;cursor:default}
+input,select{min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--edge);background:var(--sq)}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+.top{padding:24px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--mute);margin-top:6px}.sub b{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;background:var(--panel)}
+.seg button[aria-pressed=true]{background:var(--orange);color:#1b1206}
+.save{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.banner{margin:8px max(4vw,16px) 0;padding:10px 14px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:16px max(4vw,16px);max-width:1400px;margin:0 auto}
+.board{display:grid;gap:6px;padding:10px;background:var(--panel2);border:2px solid var(--edge);border-radius:10px;align-self:start;box-shadow:0 10px 30px #0003}
+.cell{position:relative;aspect-ratio:1;border:2px solid var(--sqE);border-radius:6px;background:var(--sq);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;cursor:pointer;text-align:center;overflow:hidden}
+.cell:hover{border-color:var(--orange)}
+.cell .nm{font-size:13px;line-height:1.15;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.cell.empty{background:transparent;border-style:dashed;color:var(--mute);font-size:28px}
+.cell.started{background:var(--start);border-color:var(--startE)}
+.cell.done{background:var(--done);border-color:var(--doneE);color:#fff}
+.cell.done::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff22,transparent 60%);pointer-events:none}
+.cell .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--orange)}
+.cell .pg{font-size:13px;font-weight:700;color:var(--gold)}.cell.done .pg{color:#fff}
+.cell .tick{position:absolute;top:3px;right:5px;font-weight:700;color:#fff;font-size:14px}
+.cell.line{box-shadow:inset 0 0 0 2px var(--gold)}
+.ic{display:inline-block;background-repeat:no-repeat;flex:none;image-rendering:auto}
+.side{display:grid;gap:16px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:var(--panel2);font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 6px;border-bottom:1px solid var(--edge);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank1 td:first-child{color:var(--gold);font-weight:700}
+.prize{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.prize b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
+.team{border:1px solid var(--edge);border-radius:8px;padding:12px;margin-bottom:10px;display:grid;gap:8px;background:var(--panel2)}
+.team .row input[type=text]{flex:1 1 140px}
+input[type=color]{width:44px;padding:2px}
+textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;border-radius:6px;border:1px solid var(--edge);background:var(--sq);color:var(--ink);padding:8px;overflow-wrap:anywhere}
+.msg{font-size:14px;min-height:20px}.msg.err{color:var(--bad)}.msg.ok{color:var(--doneE)}
+.note{font-size:14px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}
+.dlg{background:var(--panel);border:2px solid var(--edge);border-radius:12px;width:min(640px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.dlg header{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--edge)}
+.dlg header h2{margin:0;font-size:20px;flex:1}
+.dlg .body{padding:16px;overflow:auto;display:grid;gap:14px}
+.list{display:grid;gap:4px;max-height:46vh;overflow:auto;border:1px solid var(--edge);border-radius:8px;padding:4px;background:var(--panel2)}
+.item{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;min-height:44px;border:0;background:none;text-align:left;font-weight:400;width:100%}
+.item:hover,.item:focus-visible{background:var(--sq)}.item small{color:var(--mute);margin-left:auto;white-space:nowrap}
+.item[disabled]{opacity:.45}
+.step{display:flex;align-items:center;gap:8px}.step input{width:120px;text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.cell.pending{background:var(--pend);border-color:var(--pendE)}
+.cell .who{font-size:12px;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--doneE)}.pulse{width:10px;height:10px;border-radius:50%;background:var(--doneE)}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.3}}}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto}.feed li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;font-size:15px}.feed time{font-size:13px;color:var(--mute);white-space:nowrap}
+.meter{height:10px;border-radius:5px;background:var(--panel2);border:1px solid var(--edge);overflow:hidden}.meter span{display:block;height:100%;background:var(--orange)}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:900px){.main,.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cell .nm,.cell .who{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.board{gap:4px;padding:6px}.grid2{grid-template-columns:1fr}.top{padding-top:16px}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background .25s,border-color .25s}}
+</style></head><body>
+<div id="root"><header class="top"><div><h1>OSRS Outcasts Bingo</h1><div class="sub">Loading the board…</div></div></header></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+<script id="data" type="application/json">__DATA__</script>
+<script id="app">
+{
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const TASKS=DATA.tasks,BOSSES=DATA.bosses,SPR=DATA.sprite;
+const SKILLS=["Attack","Strength","Defence","Ranged","Prayer","Magic","Runecraft","Construction","Hitpoints","Agility","Herblore","Thieving","Crafting","Fletching","Slayer","Hunter","Mining","Smithing","Fishing","Cooking","Firemaking","Woodcutting","Farming","Sailing"];
+const COLORS=["#d64541","#3b7dd8","#3fa34d","#8e5bd6","#e8892b","#2aa198","#d4549b","#c9a227"];
+const PTS_SQ=1,PTS_LINE=5,PTS_FULL=25,MIN=3,MAX=7;
+const byId=new Map(TASKS.map(t=>[t.id,t]));const custom=new Map();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const LS='outcasts-bingo-board',LS_LIVE='outcasts-bingo-live';
+let src='live';
+
+/* ---------- task library, matching TaskLibrary.java ---------- */
+function shortNumber(n){if(n>=1e6&&n%1e5===0){const d=n/1e6;return(Number.isInteger(d)?d:d)+"M"}if(n>=1e3&&n%1e3===0)return n/1e3+"k";return n.toLocaleString('en-US')}
+function boss(kc){return BOSSES.find(b=>b.kcName===kc)||null}
+function task(id){if(!id)return null;let t=byId.get(id);if(t)return t;if(!id.startsWith('custom|'))return null;if(custom.has(id))return custom.get(id);t=buildCustom(id);custom.set(id,t);return t}
+function buildCustom(id){const p=id.split('|');if(p.length!==4||!/^\d+$/.test(p[3]))return null;const n=Number(p[3]);if(n<1)return null;
+ if(p[1]==='KC'||p[1]==='DROP'){const b=boss(p[2]);if(!b)return null;
+  if(p[1]==='KC'){const act=b.category==='Raids'||b.category==='Minigames';return{id,amount:n,category:b.category,iconItemId:b.icon,type:'KC',targets:[b.kcName],name:(act?'Complete ':'Kill ')+b.name+' x'+n}}
+  if(!b.uniques||!b.uniques.length)return null;return{id,amount:n,category:b.category,iconItemId:b.icon,type:'DROP',targets:b.uniques,name:'Get '+n+' '+b.name+' unique'+(n===1?'':'s')}}
+ if(p[1]==='XP'){if(!SKILLS.includes(p[2]))return null;return{id,amount:n,category:'Skilling',type:'XP',targets:[p[2]],skillIcon:p[2],name:'Gain '+shortNumber(n)+' '+p[2]+' XP'}}
+ return null}
+const amt=t=>Math.max(1,t.amount||1);
+const CATS=[...new Set(TASKS.map(t=>t.category))];
+function icon(t,scale){const key=t.skillIcon?'skill_'+t.skillIcon.toLowerCase():String(t.iconItemId??'');const i=SPR.map[key];if(i==null)return'';
+ const s=scale||1,x=(i%SPR.cols)*36*s,y=Math.floor(i/SPR.cols)*32*s;
+ return`<span class="ic" aria-hidden="true" style="width:${36*s}px;height:${32*s}px;background-image:var(--spr);background-size:${SPR.w*s}px ${SPR.h*s}px;background-position:-${x}px -${y}px"></span>`}
+function howTracked(t){const tg=(t.targets||[]).join(', ');switch(t.type){
+ case'KC':return'The plugin counts "kill count" and completion messages for '+tg+'.';
+ case'DROP':return'The plugin counts drops of '+tg+' (needs the Loot Tracker plugin on).';
+ case'XP':return'The plugin counts XP gained in '+tg+'.';
+ case'CHAT':return'The plugin watches for the game message: '+tg+'.';
+ default:return'Ticked off by hand, then the host approves it.'}}
+
+/* ---------- board, matching Board.java ---------- */
+function newBoard(name,size){const b={name,size:0,tasks:[],prizeKind:'gold',prizeTotal:'',prizeSplit:['','',''],startMillis:0,endMillis:0,petWildcards:true};resize(b,size);return b}
+function resize(b,n){n=Math.max(MIN,Math.min(MAX,n|0));const next=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++){const o=r*b.size+c;const id=r<b.size&&c<b.size&&o<b.tasks.length?b.tasks[o]:null;next.push(id||'')}b.size=n;b.tasks=next}
+function normalize(b){b.tasks=Array.isArray(b.tasks)?b.tasks.map(x=>typeof x==='string'?x:''):[];b.prizeSplit=Array.isArray(b.prizeSplit)?b.prizeSplit.map(String):[];while(b.prizeSplit.length<3)b.prizeSplit.push('');
+ const s=Math.max(MIN,Math.min(MAX,b.size|0||5));b.size=Math.floor(Math.sqrt(b.tasks.length));resize(b,s);
+ b.name=String(b.name??'OSRS Outcasts Bingo');b.prizeKind=b.prizeKind==='bond'?'bond':'gold';b.prizeTotal=String(b.prizeTotal??'');b.startMillis=+b.startMillis||0;b.endMillis=+b.endMillis||0;b.petWildcards=b.petWildcards!==false;return b}
+
+/* ---------- board codes, matching BoardCodec.java (BINGO2: + base64url of Gson JSON) ---------- */
+const b64e=s=>{const u=new TextEncoder().encode(s);let bin='';u.forEach(c=>bin+=String.fromCharCode(c));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{s=s.trim().replace(/-/g,'+').replace(/_/g,'/');if(/[^A-Za-z0-9+/]/.test(s))throw 0;while(s.length%4)s+='=';const bin=atob(s);return new TextDecoder('utf-8',{fatal:false}).decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))};
+const gsonEsc=j=>j.replace(/[<>&='\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+function exportCode(b){const o={name:b.name,size:b.size,tasks:b.tasks,prizeKind:b.prizeKind,prizeTotal:b.prizeTotal,prizeSplit:b.prizeSplit,startMillis:b.startMillis,endMillis:b.endMillis,petWildcards:b.petWildcards};return'BINGO2:'+b64e(gsonEsc(JSON.stringify(o)))}
+function parseCode(code){const c=(code||'').trim();
+ if(c.startsWith('BINGOLIVE:'))throw new Error("That's a live board code. Watch it under Live board at the top.");
+ if(!c.startsWith('BINGO2:'))throw new Error("That isn't an Outcasts Bingo board code.");
+ let b;try{b=JSON.parse(b64d(c.slice(7)))}catch(e){throw new Error('The board code is damaged. Copy it again.')}
+ if(!b||!Array.isArray(b.tasks))throw new Error('The board code is damaged. Copy it again.');
+ normalize(b);b.tasks=b.tasks.map(id=>task(id)?id:'');return b}
+
+/* ---------- state (your own board, kept in this browser) ---------- */
+function sample(){const b=newBoard('OSRS Outcasts Bingo',5);
+ const lib=TASKS.filter(t=>t.category!=='Misc');const seen=new Set();let i=0;
+ for(let k=0;k<25;k++){let id=null;while(!id){const t=lib[(k*37+i++*53)%lib.length];if(!seen.has(t.id))id=t.id}seen.add(id);b.tasks[k]=id}
+ return{v:1,sample:true,board:b,teams:[{key:'t1',name:'Team 1',color:COLORS[0],members:[],wildcards:0},{key:'t2',name:'Team 2',color:COLORS[1],members:[],wildcards:0}],marks:{t1:{},t2:{}}}}
+function fix(s){normalize(s.board);s.teams=Array.isArray(s.teams)?s.teams:[];s.marks=s.marks||{};s.teams.forEach(t=>{t.members=t.members||[];t.wildcards=t.wildcards|0;s.marks[t.key]=s.marks[t.key]||{}});return s}
+let S=null;try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.board)S=fix(l)}catch(e){}
+S=S||fix(sample());
+let mode='play',shown=S.teams[0]?.key||null,saveState='idle';
+/* ---------- scoring, matching Standings.java ---------- */
+function mark(teamKey,id){return S.marks[teamKey]?.[id]}
+function isDone(teamKey,id){const t=task(id);const m=mark(teamKey,id);return!!(t&&m&&(m.done||m.wildcard||(m.progress||0)>=amt(t)))}
+function lines(teamKey){const n=S.board.size,d=i=>isDone(teamKey,S.board.tasks[i]);const out=[];
+ for(let i=0;i<n;i++){const r=[],c=[];let ro=true,co=true;for(let j=0;j<n;j++){r.push(i*n+j);c.push(j*n+i);ro=ro&&d(i*n+j);co=co&&d(j*n+i)}if(ro)out.push(r);if(co)out.push(c)}
+ const a=[],b=[];let d1=true,d2=true;for(let i=0;i<n;i++){a.push(i*n+i);b.push(i*n+n-1-i);d1=d1&&d(i*n+i);d2=d2&&d(i*n+n-1-i)}if(d1)out.push(a);if(d2)out.push(b);return out}
+function result(t){const ids=S.board.tasks;let done=0,filled=0;ids.forEach(id=>{if(task(id)){filled++;if(isDone(t.key,id))done++}});
+ const ln=lines(t.key);const full=filled===ids.length&&done===filled&&filled>0;
+ const used=Object.values(S.marks[t.key]||{}).filter(m=>m.wildcard).length;
+ return{t,done,filled,lines:ln.length,lineCells:new Set(ln.flat()),full,points:done*PTS_SQ+ln.length*PTS_LINE+(full?PTS_FULL:0),wcLeft:Math.max(0,t.wildcards-used)}}
+function standings(){const rs=S.teams.map(result);const sorted=[...rs].sort((a,b)=>b.points-a.points);sorted.forEach((r,i)=>r.rank=i&&sorted[i-1].points===r.points?sorted[i-1].rank:i+1);return rs}
+
+/* ---------- saving ---------- */
+function touch(){S.sample=false;try{localStorage.setItem(LS,JSON.stringify(S));saveState='local'}catch(e){saveState='nostore'}render()}
+function renderSave(){const el=$('#save');if(!el)return;el.textContent={idle:'Your board saves in this browser.',local:'Saved in this browser.',nostore:'Not saved: this browser blocks storage. Copy the board code to keep it.'}[saveState]||''}
+/* ---------- rendering ---------- */
+const fmtTime=ms=>new Date(ms).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function dur(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return d?`${d}d ${h}h ${m}m`:h?`${h}h ${m}m ${x}s`:`${m}m ${x}s`}
+function clock(b){b=b||S.board;const now=Date.now();if(b.startMillis&&now<b.startMillis)return'Starts in <b>'+dur(b.startMillis-now)+'</b> ('+esc(fmtTime(b.startMillis))+')';
+ if(b.endMillis&&now>=b.endMillis)return'<b>Bingo over</b>, ended '+esc(fmtTime(b.endMillis));if(b.endMillis)return'Running, ends in <b>'+dur(b.endMillis-now)+'</b> ('+esc(fmtTime(b.endMillis))+')';return b.startMillis?'Running, no end time':'No time limit set'}
+function render(){if(src==='live')return renderLive();const b=S.board,rs=standings(),cur=rs.find(r=>r.t.key===shown)||null;
+ $('#root').innerHTML=`
+${topBar(esc(b.name),clock(b))}
+${S.sample?`<div class="banner note">This is a random starter board for playing without the plugin. Press Build board to pick your own tasks, or paste a code from the plugin under Share.</div>`:''}
+<div class="main"><div>
+${mode==='play'&&S.teams.length?`<div class="chips" style="margin-bottom:12px" role="group" aria-label="Team board">${S.teams.map(t=>`<button class="chip" data-show="${esc(t.key)}" aria-pressed="${t.key===shown}"><span class="dot" style="background:${esc(t.color)}"></span>${esc(t.name)}</button>`).join('')}</div>`:''}
+<div class="board" id="board" style="grid-template-columns:repeat(${b.size},minmax(0,1fr))">${b.tasks.map((id,i)=>cell(id,i,cur)).join('')}</div>
+<p class="note" id="save" aria-live="polite"></p></div>
+<aside class="side">${mode==='play'?scoreCard(rs)+prizeCard():buildCard()}</aside></div>
+<div class="lower"><section class="card">${teamsCard(rs)}</section><section class="card">${shareCard()}</section></div>`;
+ renderSave()}
+function cell(id,i,cur){const t=task(id);const big=S.board.size<=5?1.5:S.board.size===6?1.25:1;
+ if(!t)return`<button class="cell empty" data-cell="${i}" aria-label="Empty square${mode==='build'?', pick a task':''}">${mode==='build'?'+':''}</button>`;
+ let cls='cell',extra='';
+ if(mode==='play'&&cur){const m=mark(cur.t.key,id),p=Math.min(amt(t),m?.progress||0),done=isDone(cur.t.key,id);
+  if(done)cls+=' done';else if(p>0)cls+=' started';if(cur.lineCells.has(i))cls+=' line';
+  if(done)extra=`<span class="tick">${m?.wildcard?'★':'✓'}</span>`;else if(amt(t)>1)extra=`<span class="pg">${shortNumber(p)}/${shortNumber(amt(t))}</span><span class="bar" style="width:${p/amt(t)*100}%"></span>`}
+ return`<button class="${cls}" data-cell="${i}" title="${esc(t.name)}">${icon(t,big)}<span class="nm">${esc(t.name)}</span>${extra}</button>`}
+function scoreCard(rs){if(!rs.length)return`<div class="card"><h2>Standings</h2><p class="note">Add teams below to start scoring.</p></div>`;
+ const sorted=[...rs].sort((a,b)=>a.rank-b.rank);
+ return`<div class="card"><h2>Standings</h2><table><thead><tr><th>#</th><th>Team</th><th class="n">Squares</th><th class="n">Lines</th><th class="n">Pts</th></tr></thead><tbody>${sorted.map(r=>`<tr class="${r.rank===1&&r.points>0?'rank1':''}"><td>${r.rank}</td><td><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="dot" style="background:${esc(r.t.color)}"></span>${esc(r.t.name)}${r.full?' ★':''}</span></td><td class="n">${r.done}/${r.filled}</td><td class="n">${r.lines}</td><td class="n"><b>${r.points}</b></td></tr>`).join('')}</tbody></table>
+<p class="note">1 point a square, +${PTS_LINE} a full row, column or diagonal, +${PTS_FULL} for the whole board.${S.board.petWildcards?' A pet gives the team a wildcard that completes any square.':''}</p></div>`}
+function prizeCard(){const b=S.board;if(!b.prizeTotal.trim())return'';const u=b.prizeKind==='bond'?' bonds':' gp';const fmt=v=>esc(v)+(v&&/^[\d.]+[kmb]?$/i.test(v)?u:'');
+ return`<div class="card"><h2>Prize: ${fmt(b.prizeTotal.trim())}</h2><div class="prize">${['1st','2nd','3rd'].map((p,i)=>b.prizeSplit[i]?`<span>${p}</span><b>${fmt(b.prizeSplit[i])}</b>`:'').join('')}</div></div>`}
+const dtl=ms=>{if(!ms)return'';const d=new Date(ms-new Date(ms).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)};
+function buildCard(){const b=S.board;return`<div class="card"><h2>Board settings</h2><div style="display:grid;gap:12px">
+<label class="f">Board name<input id="bName" value="${esc(b.name)}" maxlength="60"></label>
+<label class="f">Size<select id="bSize">${[3,4,5,6,7].map(n=>`<option value="${n}"${n===b.size?' selected':''}>${n} × ${n}</option>`).join('')}</select></label>
+<div class="row"><select id="fillCat" aria-label="Random fill from"><option value="">All categories</option>${CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button id="fill">Random fill</button><button id="clear">Clear</button></div>
+<p class="note" style="margin:0">Click a square to pick its task. Random fill only fills empty squares.</p>
+<div class="grid2"><label class="f">Start<input type="datetime-local" id="bStart" value="${dtl(b.startMillis)}"></label><label class="f">End<input type="datetime-local" id="bEnd" value="${dtl(b.endMillis)}"></label></div>
+<div class="grid2"><label class="f">Prize type<select id="pKind"><option value="gold"${b.prizeKind==='gold'?' selected':''}>Gold</option><option value="bond"${b.prizeKind==='bond'?' selected':''}>Bonds</option></select></label><label class="f">Prize total<input id="pTotal" value="${esc(b.prizeTotal)}" placeholder="e.g. 100M"></label></div>
+<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['1st','2nd','3rd'].map((p,i)=>`<label class="f">${p}<input data-split="${i}" value="${esc(b.prizeSplit[i])}"></label>`).join('')}</div>
+<label class="row" style="font-weight:600"><input type="checkbox" id="pet" style="min-height:0;width:20px;height:20px"${b.petWildcards?' checked':''}> Pet wildcards</label>
+</div></div>`}
+function teamsCard(rs){return`<h2>Teams</h2>${S.teams.map((t,i)=>{const r=rs[i];return`<div class="team" data-team="${esc(t.key)}">
+<div class="row"><input type="color" value="${esc(t.color)}" data-tf="color" aria-label="Team colour"><input type="text" value="${esc(t.name)}" data-tf="name" aria-label="Team name"><button class="sm" data-del="${esc(t.key)}" aria-label="Remove ${esc(t.name)}">Remove</button></div>
+<label class="f">Members, comma separated<input type="text" value="${esc(t.members.join(', '))}" data-tf="members"></label>
+${S.board.petWildcards?`<div class="row"><span>Pet wildcards: <b>${r.wcLeft}</b> left of ${t.wildcards}</span><button class="sm" data-wc="${esc(t.key)}" data-d="1">+ Got a pet</button><button class="sm" data-wc="${esc(t.key)}" data-d="-1"${t.wildcards<=0?' disabled':''}>−</button></div>`:''}
+<div class="row"><button class="sm" data-reset="${esc(t.key)}">Reset progress</button></div></div>`}).join('')}
+<button id="addTeam"${S.teams.length>=8?' disabled':''}>Add team</button>`}
+function shareCard(){return`<h2>Share with the plugin</h2><p class="note">This code holds the board layout and rules (name, size, tasks, prize, times, wildcards). Paste it into the plugin with <b>Import code</b>. Team progress isn't in the code.</p>
+<textarea id="code" readonly aria-label="Board code">${esc(exportCode(S.board))}</textarea><div class="row"><button class="pri" id="copy">Copy board code</button><span class="msg" id="copyMsg" aria-live="polite"></span></div>
+<h2 style="margin-top:20px">Open a board code</h2><p class="note">Paste a code from the plugin's <b>Share code</b> button. It replaces this board's layout; team progress on tasks that stay on the board is kept.</p>
+<textarea id="imp" aria-label="Paste a board code" placeholder="BINGO2:…"></textarea><div class="row"><button id="import">Open code</button><span class="msg" id="impMsg" aria-live="polite"></span></div>`}
+
+/* ---------- dialogs ---------- */
+function openDlg(html){delete $("#dlg").dataset.live;$('#dlg').innerHTML=html;$('#modal').classList.add('open');const f=$('#dlg').querySelector('input,button.pri,button');f&&f.focus()}
+function closeDlg(){$('#modal').classList.remove('open');$('#dlg').innerHTML=''}
+function playDlg(i){const id=S.board.tasks[i],t=task(id);if(!t){if(mode==='play'){mode='build';render()}return pickDlg(i)}
+ if(!S.teams.length)return openDlg(`<header><h2>${esc(t.name)}</h2><button data-close>Close</button></header><div class="body"><p>${esc(howTracked(t))}</p><p class="note">Add a team below to track progress.</p></div>`);
+ const tk=shown,team=S.teams.find(x=>x.key===tk),m=mark(tk,id)||{},r=result(team),done=isDone(tk,id),a=amt(t);
+ openDlg(`<header>${icon(t,1.5)}<h2>${esc(t.name)}</h2><button data-close>Close</button></header><div class="body">
+<p style="margin:0">${esc(howTracked(t))}</p>
+<p style="margin:0"><span class="dot" style="display:inline-block;background:${esc(team.color)}"></span> <b>${esc(team.name)}</b>: ${done?(m.wildcard?'done with a pet wildcard':'done'):a>1?shortNumber(Math.min(a,m.progress||0))+' of '+shortNumber(a):'not done yet'}</p>
+${a>1&&!m.wildcard?`<div class="step"><button data-step="-1" aria-label="Less">−</button><input type="number" id="prog" min="0" max="${a}" value="${Math.min(a,m.progress||0)}" aria-label="Progress"><button data-step="1" aria-label="More">+</button><span class="note">of ${a.toLocaleString('en-US')}</span></div>`:''}
+<label class="f">Completed by<select id="by"><option value="">Nobody picked</option>${team.members.map(p=>`<option${p===m.by?' selected':''}>${esc(p)}</option>`).join('')}</select></label>
+<div class="row">${done?`<button data-act="undo">Not done</button>`:`<button class="pri" data-act="done">Mark done</button>`}
+${!done&&S.board.petWildcards&&r.wcLeft>0?`<button data-act="wild">Use pet wildcard (${r.wcLeft} left)</button>`:''}</div></div>`);
+ $('#dlg').dataset.cell=i}
+function setMark(id,upd){const tk=shown;const m={...(S.marks[tk][id]||{}),...upd};if(!m.progress&&!m.done&&!m.wildcard)delete S.marks[tk][id];else S.marks[tk][id]=m;touch()}
+let pickCat='',pickQ='';
+function pickDlg(i){const id=S.board.tasks[i];openDlg(`<header><h2>Square ${Math.floor(i/S.board.size)+1}-${i%S.board.size+1}</h2><button data-close>Close</button></header><div class="body">
+${id?`<div class="row">${icon(task(id))}<span>Now: <b>${esc(task(id).name)}</b></span><button class="sm" data-pick="">Empty this square</button></div>`:''}
+<div class="row"><input id="q" placeholder="Search tasks, bosses, items" value="${esc(pickQ)}" style="flex:1 1 200px" aria-label="Search tasks"><select id="cat" aria-label="Category"><option value="">All</option>${CATS.map(c=>`<option${c===pickCat?' selected':''}>${esc(c)}</option>`).join('')}</select></div>
+<div class="list" id="list"></div>
+<details><summary style="cursor:pointer;font-weight:600;min-height:32px">Make a custom task</summary><div style="display:grid;gap:10px;margin-top:10px">
+<div class="grid2"><label class="f">Kind<select id="cKind"><option value="KC">Boss kills</option><option value="DROP">Boss uniques</option><option value="XP">Skill XP</option></select></label><label class="f" id="cWhatL">Boss<select id="cWhat"></select></label></div>
+<div class="row"><label class="f" style="flex:1">How many<input type="number" id="cN" min="1" value="50"></label><button class="pri" id="cAdd" style="align-self:end">Use this task</button></div><span class="msg err" id="cMsg"></span></div></details></div>`);
+ $('#dlg').dataset.cell=i;list();custOpts()}
+function list(){const words=pickQ.toLowerCase().trim().split(/\s+/).filter(Boolean);const on=new Set(S.board.tasks);
+ const hits=TASKS.filter(t=>(!pickCat||t.category===pickCat)&&words.every(w=>(t.name+' '+(t.targets||[]).join(' ')).toLowerCase().includes(w)));
+ $('#list').innerHTML=hits.length?hits.slice(0,300).map(t=>`<button class="item" data-pick="${esc(t.id)}"${on.has(t.id)?' disabled':''}>${icon(t)}<span>${esc(t.name)}</span><small>${on.has(t.id)?'on board':esc(t.category)}</small></button>`).join(''):'<p class="note" style="padding:8px">No tasks match. Try fewer words, or make a custom task below.</p>'}
+function custOpts(){const k=$('#cKind').value;$('#cWhatL').firstChild.textContent=k==='XP'?'Skill':'Boss';
+ $('#cWhat').innerHTML=k==='XP'?SKILLS.map(s=>`<option>${s}</option>`).join(''):BOSSES.filter(b=>k==='KC'||(b.uniques&&b.uniques.length)).map(b=>`<option value="${esc(b.kcName)}">${esc(b.name)}</option>`).join('');$('#cN').value=k==='XP'?500000:k==='DROP'?1:50}
+function setSquare(i,id){S.board.tasks[i]=id;closeDlg();touch()}
+
+/* ---------- live board: reads the plugin's Firebase board (read only), matching LiveState.java / Standings.java ---------- */
+const L={code:null,base:null,id:null,es:null,tree:null,got:false,err:'',state:'',feed:[],prev:null,prevDone:null,prevLines:null,board:null,rs:[],shown:null,timer:null,players:[]};
+const lkey=s=>!s?'_':String(s).replace(/[.#$\[\]\/\x00-\x1f\x7f]/g,'_');
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:(Array.isArray(x)?Object.assign({},x):{});
+const num=x=>{const n=Number(x);return isFinite(n)&&n>0?n:0};
+const col=(c,i)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:COLORS[i%COLORS.length];
+const clone=x=>JSON.parse(JSON.stringify(x||{}));
+function arr(x){if(Array.isArray(x))return x.map(v=>v??'');const o=[];for(const k in obj(x))if(/^\d+$/.test(k))o[+k]=x[k];return Array.from(o,v=>v??'')}
+function cleanBase(u){u=String(u||'').trim().replace(/\/+$/,'');let p;try{p=new URL(u)}catch(e){return null}
+ const local=p.hostname==='localhost'||p.hostname==='127.0.0.1';if(!(p.protocol==='https:'||(local&&p.protocol==='http:'))||p.pathname.length>1||p.search||p.hash||p.username)return null;return p.origin}
+function parseLive(code){const c=String(code||'').trim();
+ if(c.startsWith('BINGO2:'))throw new Error("That's a board layout code, not a live board. Open it under My own board, or ask the host for the live code.");
+ if(!c.startsWith('BINGOLIVE:'))throw new Error("That isn't a live board code. In the plugin, the host presses Share code while the board is live.");
+ let p;try{p=b64d(c.slice(10)).split('|')}catch(e){throw new Error('The board code is damaged. Copy it again.')}
+ const base=cleanBase(p[0]),id=p.slice(1).join('|');if(p.length<2||!base||!/^[A-Za-z0-9_-]{4,40}$/.test(id))throw new Error('The board code is damaged. Copy it again.');
+ return{base,id,code:c}}
+function applyPath(t,path,v){const segs=path.split('/').filter(Boolean);if(!segs.length)return v==null?null:v;
+ t=t&&typeof t==='object'?t:{};let o=t;for(let i=0;i<segs.length-1;i++){const k=segs[i];if(!o[k]||typeof o[k]!=='object')o[k]={};o=o[k]}
+ const k=segs[segs.length-1];if(v==null){if(Array.isArray(o)&&/^\d+$/.test(k))o[k]='';else delete o[k]}else o[k]=v;return t}
+function joinLive(code,quiet){let p;try{p=parseLive(code)}catch(e){if(!quiet){L.err=e.message;render()}return false}
+ Object.assign(L,{code:p.code,base:p.base,id:p.id,err:''});try{localStorage.setItem(LS_LIVE,p.code)}catch(e){}
+ try{history.replaceState(null,'',location.pathname+'?join='+encodeURIComponent(p.code))}catch(e){}
+ connect();return true}
+function leaveLive(){if(L.es)L.es.close();Object.assign(L,{code:null,base:null,id:null,es:null,tree:null,got:false,err:'',feed:[],prev:null,board:null,rs:[]});
+ try{localStorage.removeItem(LS_LIVE)}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}render()}
+function connect(){if(L.es)L.es.close();Object.assign(L,{tree:null,got:false,feed:[],prev:null,prevDone:null,prevLines:null,state:'connecting'});
+ let es;try{es=new EventSource(L.base+'/boards/'+encodeURIComponent(L.id)+'.json')}catch(e){L.err="Couldn't open the live board.";return render()}
+ L.es=es;
+ const on=ev=>e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(!m||typeof m.path!=='string')return;
+  if(ev==='put')L.tree=applyPath(L.tree,m.path,m.data);else for(const k in obj(m.data))L.tree=applyPath(L.tree,m.path.replace(/\/$/,'')+'/'+k,m.data[k]);
+  L.got=true;L.state='live';L.err='';schedule()};
+ es.addEventListener('put',on('put'));es.addEventListener('patch',on('patch'));
+ es.addEventListener('cancel',()=>{L.err="The database stopped sending updates. Check that its rules let anyone read boards (see the plugin's README).";L.state='off';es.close();schedule()});
+ es.addEventListener('auth_revoked',()=>{L.err='The database refused access.';L.state='off';es.close();schedule()});
+ es.onopen=()=>{L.state='live';schedule()};
+ es.onerror=()=>{L.state=es.readyState===2?'off':'reconnecting';if(es.readyState===2)L.err="Couldn't reach the live board. Check your internet, or ask the host for a fresh code.";schedule()};
+ render()}
+function schedule(){if(L.timer)return;L.timer=setTimeout(()=>{L.timer=null;computeLive();if(src==='live'){const dlg=$('#dlg').dataset;render();if($('#modal').classList.contains('open')&&dlg.live!=null&&!($('#proofOut')&&$('#proofOut').textContent))liveDlg(+dlg.live)}},200)}
+function linesOf(done,n){const out=[];for(let i=0;i<n;i++){const r=[],c=[];let ro=true,co=true;for(let j=0;j<n;j++){r.push(i*n+j);c.push(j*n+i);ro=ro&&done(i*n+j);co=co&&done(j*n+i)}if(ro)out.push(r);if(co)out.push(c)}
+ const a=[],b=[];let d1=true,d2=true;for(let i=0;i<n;i++){a.push(i*n+i);b.push(i*n+n-1-i);d1=d1&&done(i*n+i);d2=d2&&done(i*n+n-1-i)}if(d1)out.push(a);if(d2)out.push(b);return out}
+function computeLive(){const T=obj(L.tree);if(!T.board||typeof T.board!=='object'){L.board=null;L.rs=[];L.players=[];return}
+ const b=Object.assign({},T.board,{tasks:arr(T.board.tasks),prizeSplit:arr(T.board.prizeSplit)});normalize(b);b.tasks=b.tasks.map(id=>task(id)?id:'');L.board=b;
+ const teams=obj(T.teams),members=obj(T.members),prog=obj(T.progress),marks=obj(T.marks),wild=obj(T.wildcards);
+ L.rs=Object.keys(teams).map((k,ti)=>{const tm=obj(teams[k]),mem=Object.keys(members).filter(p=>members[p]===k),mk=obj(marks[k]);
+  const sq=b.tasks.map((id,i)=>{const t=task(id);if(!t)return{i,t:null};const tk=lkey(id);
+   const parts=mem.map(p=>[p,num(obj(prog[p])[tk])]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);const total=parts.reduce((s,x)=>s+x[1],0);
+   const m=mk[tk]&&typeof mk[tk]==='object'?mk[tk]:null;const done=total>=amt(t)||!!(m&&m.status==='approved');
+   return{i,id,t,total,parts,m,done,pending:!done&&!!m,progress:done?amt(t):Math.min(total,amt(t))}});
+  const ln=linesOf(i=>!!sq[i]&&sq[i].done,b.size);const filled=sq.filter(s=>s.t).length,done=sq.filter(s=>s.done).length,full=filled===sq.length&&done===filled&&filled>0;
+  const wcLeft=Object.values(obj(wild[k])).filter(w=>w&&typeof w==='object'&&!w.usedOn).length;
+  return{key:k,name:String(tm.name||k),color:col(tm.color,ti),members:mem,sq,done,filled,lines:ln.length,lineCells:new Set(ln.flat()),full,points:done*PTS_SQ+ln.length*PTS_LINE+(full?PTS_FULL:0),wcLeft}});
+ const sorted=[...L.rs].sort((x,y)=>y.points-x.points);sorted.forEach((r,i)=>r.rank=i&&sorted[i-1].points===r.points?sorted[i-1].rank:i+1);
+ if(!L.rs.find(r=>r.key===L.shown))L.shown=L.rs[0]?.key||null;
+ // players: squares helped, and XP gained in the board's XP skills (biggest XP task per skill, so it isn't counted twice)
+ const tmap=new Map(b.tasks.filter(Boolean).map(id=>[lkey(id),task(id)]));
+ L.players=Object.keys(members).map(p=>{const pr=obj(prog[p]);let helped=0;const xp={};
+  for(const tk in pr){const t=tmap.get(tk),v=num(pr[tk]);if(!t||!v)continue;helped++;if(t.type==='XP'){const sk=t.targets[0];xp[sk]=Math.max(xp[sk]||0,v)}}
+  const team=L.rs.find(r=>r.key===members[p]);return{name:p,team,helped,xp:Object.values(xp).reduce((s,v)=>s+v,0)}}).sort((x,y)=>y.helped-x.helped||y.xp-x.xp);
+ diffFeed(T,tmap,members)}
+function diffFeed(T,tmap,members){const now={p:clone(T.progress),m:clone(T.marks),w:clone(T.wildcards)},done={},lines={},add=(text,color)=>L.feed.unshift({at:Date.now(),text,color});
+ L.rs.forEach(r=>{done[r.key]=new Set(r.sq.filter(s=>s.done).map(s=>s.id));lines[r.key]=r.lines});
+ if(L.prev){const teamOf=p=>L.rs.find(r=>r.key===members[p]);
+  for(const p in now.p){const a=obj(now.p[p]),o=obj(L.prev.p[p]),xp={};for(const tk in a){const d=num(a[tk])-num(o[tk]),t=tmap.get(tk);if(d<=0||!t)continue;const tm=teamOf(p);
+   if(t.type==='XP'){xp[t.targets[0]]=Math.max(xp[t.targets[0]]||0,d);continue}
+   const what=t.type==='KC'?'got '+(d===1?'a kill':d+' kills')+' towards '+t.name:t.type==='DROP'?'got '+(d===1?'a drop':d+' drops')+' for '+t.name:'made progress on '+t.name;
+   add(p+' '+what,tm&&tm.color)}
+   for(const sk in xp){const tm=teamOf(p);add(p+' gained '+xp[sk].toLocaleString('en-US')+' '+sk+' XP',tm&&tm.color)}}
+  L.rs.forEach(r=>{const om=obj(L.prev.m[r.key]),nm=obj(now.m[r.key]);for(const tk in nm){const a=obj(nm[tk]),o=obj(om[tk]),t=tmap.get(tk);if(!t)continue;
+    if(!om[tk])add((a.by?a.by+' ('+r.name+')':r.name)+' ticked '+t.name+(a.wildcard?' with a pet wildcard':'')+', waiting for the host',r.color);}
+   const ow=Object.keys(obj(L.prev.w[r.key])).length,nw=Object.keys(obj(now.w[r.key])).length;if(nw>ow)add(r.name+' got a pet! That\'s a wildcard square.',r.color);
+   if(L.prevDone&&L.prevDone[r.key])for(const id of done[r.key])if(!L.prevDone[r.key].has(id))add(r.name+' completed '+task(id).name+'!',r.color);
+   if(L.prevLines&&r.lines>(L.prevLines[r.key]||0)){const n=r.lines-(L.prevLines[r.key]||0);add(r.name+' got '+(n===1?'a BINGO':n+' BINGOs')+'! (+'+n*PTS_LINE+' pts)',r.color)}})}
+ L.prev=now;L.prevDone=done;L.prevLines=lines;L.feed.length=Math.min(L.feed.length,60)}
+
+function topBar(title,sub){return`<header class="top"><div><h1>${title}</h1><div class="sub" id="clock">${sub}</div></div>
+<div class="row"><div class="seg" role="group" aria-label="Which board"><button data-src="live" aria-pressed="${src==='live'}">Live board</button><button data-src="local" aria-pressed="${src==='local'}">My own board</button></div>
+${src==='local'?`<div class="seg" role="group" aria-label="Mode"><button data-mode="play" aria-pressed="${mode==='play'}">Play</button><button data-mode="build" aria-pressed="${mode==='build'}">Build board</button></div>`:''}</div></header>`}
+function renderLive(){
+ if(!L.base){$('#root').innerHTML=topBar('OSRS Outcasts Bingo','Watch your clan\'s bingo live: XP, kills, drops and scores as they happen.')+`
+<div class="main" style="grid-template-columns:minmax(0,720px)"><section class="card"><h2>Join a live board</h2>
+<p>Paste the live board code from the host. In the plugin, the host presses <b>Share code</b> while the board is live. It starts with <code>BINGOLIVE:</code>.</p>
+<textarea id="liveCode" aria-label="Live board code" placeholder="BINGOLIVE:…"></textarea>
+<div class="row"><button class="pri" id="join">Watch live</button><span class="msg err" aria-live="polite">${esc(L.err)}</span></div>
+<p class="note">This page only reads the board. Players' progress comes from the RuneLite plugin, which tracks it in game. Want a board without the plugin? Use <b>My own board</b>.</p></section></div>`;return}
+ const b=L.board;
+ const status=L.err?`<span class="msg err">${esc(L.err)}</span>`:L.state==='live'?`<span class="live"><span class="pulse"></span>Live</span>`:`<span>${L.state==='reconnecting'?'Reconnecting…':'Connecting…'}</span>`;
+ const bar=`<div class="banner">${status}<span class="note" style="margin-left:auto">Only reads the board. Progress comes from the plugin.</span><button class="sm" id="copyLink">Copy link to this board</button><button class="sm" id="leave">Leave</button><span class="msg" id="linkMsg" aria-live="polite"></span></div>`;
+ if(!b){$('#root').innerHTML=topBar('OSRS Outcasts Bingo',L.got?'No board found':'Connecting to the live board…')+bar+(L.got?`<div class="main" style="grid-template-columns:minmax(0,720px)"><p class="card">There's no board with this code. Check you copied the whole code, or ask the host to share it again.</p></div>`:'');return}
+ const cur=L.rs.find(r=>r.key===L.shown)||null,big=b.size<=5?1.5:b.size===6?1.25:1;
+ const cells=b.tasks.map((id,i)=>{const t=task(id);if(!t)return`<div class="cell empty" aria-label="Empty square"></div>`;const s=cur?cur.sq[i]:null;let cls='cell',extra='';
+  if(s){if(s.done)cls+=' done';else if(s.pending)cls+=' pending';else if(s.progress>0)cls+=' started';if(cur.lineCells.has(i))cls+=' line';
+   if(s.done)extra=`<span class="tick">${s.m&&s.m.wildcard?'★':'✓'}</span>`;else if(s.pending)extra=`<span class="pg">Waiting for host</span>`;else if(amt(t)>1)extra=`<span class="pg">${shortNumber(s.progress)}/${shortNumber(amt(t))}</span><span class="bar" style="width:${s.progress/amt(t)*100}%"></span>`;
+   const who=s.m&&s.m.by?s.m.by:s.parts[0]?.[0];if(who&&(s.done||s.progress>0))extra+=`<span class="who">${esc(who)}</span>`}
+  return`<button class="${cls}" data-lcell="${i}" title="${esc(t.name)}">${icon(t,big)}<span class="nm">${esc(t.name)}</span>${extra}</button>`}).join('');
+ const sorted=[...L.rs].sort((x,y)=>x.rank-y.rank);
+ $('#root').innerHTML=topBar(esc(b.name),clock(b))+bar+`
+<div class="main"><div>
+${L.rs.length?`<div class="chips" style="margin-bottom:12px" role="group" aria-label="Team board">${L.rs.map(r=>`<button class="chip" data-lshow="${esc(r.key)}" aria-pressed="${r.key===L.shown}"><span class="dot" style="background:${r.color}"></span>${esc(r.name)}</button>`).join('')}</div>`:'<p class="note">No teams yet. The host makes teams in the plugin under Teams &amp; scores.</p>'}
+<div class="board" style="grid-template-columns:repeat(${b.size},minmax(0,1fr))">${cells}</div></div>
+<aside class="side"><div class="card"><h2>Standings</h2>${sorted.length?`<table><thead><tr><th>#</th><th>Team</th><th class="n">Squares</th><th class="n">Lines</th><th class="n">Pts</th></tr></thead><tbody>${sorted.map(r=>`<tr class="${r.rank===1&&r.points>0?'rank1':''}"><td>${r.rank}</td><td><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="dot" style="background:${r.color}"></span>${esc(r.name)}${r.full?' ★':''}</span></td><td class="n">${r.done}/${r.filled}</td><td class="n">${r.lines}</td><td class="n"><b>${r.points}</b></td></tr>`).join('')}</tbody></table>`:'<p class="note">No teams yet.</p>'}
+<p class="note">1 point a square, +${PTS_LINE} a full line, +${PTS_FULL} for the whole board.${b.petWildcards?' Pets give wildcards.':''}</p></div>
+${prizeCardOf(b)}
+<div class="card"><h2>Happening now</h2>${L.feed.length?`<ul class="feed">${L.feed.map(f=>`<li><span class="dot" style="background:${f.color||'var(--edge)'}"></span><span>${esc(f.text)}</span><time>${new Date(f.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</time></li>`).join('')}</ul>`:'<p class="note">XP, kills, drops and completed squares show up here the moment players get them. Keep this page open.</p>'}</div></aside></div>
+<div class="lower"><section class="card"><h2>Players</h2>${L.players.length?`<table class="stack"><thead><tr><th>Player</th><th>Team</th><th class="n">Squares helped</th><th class="n">XP toward squares</th></tr></thead><tbody>${L.players.map(p=>`<tr><td data-l="Player">${esc(p.name)}</td><td data-l="Team">${p.team?`<span class="row" style="gap:6px;flex-wrap:nowrap"><span class="dot" style="background:${p.team.color}"></span>${esc(p.team.name)}</span>`:''}</td><td class="n" data-l="Squares helped">${p.helped}</td><td class="n" data-l="XP toward squares">${p.xp?p.xp.toLocaleString('en-US'):'–'}</td></tr>`).join('')}</tbody></table><p class="note">XP toward squares counts XP in the board's skills since the bingo started, up to each square's target.</p>`:'<p class="note">Nobody has joined a team yet.</p>'}</section>
+<section class="card"><h2>Teams</h2>${L.rs.map(r=>`<p style="margin:0 0 10px"><span class="dot" style="display:inline-block;background:${r.color}"></span> <b>${esc(r.name)}</b>${b.petWildcards?` · ${r.wcLeft} wildcard${r.wcLeft===1?'':'s'} left`:''}<br><span class="note">${r.members.length?r.members.map(esc).join(', '):'No members yet'}</span></p>`).join('')||'<p class="note">No teams yet.</p>'}</section></div>`}
+function prizeCardOf(b){if(!b.prizeTotal.trim())return'';const u=b.prizeKind==='bond'?' bonds':' gp';const fmt=v=>esc(v)+(v&&/^[\d.]+[kmb]?$/i.test(v)?u:'');
+ return`<div class="card"><h2>Prize: ${fmt(b.prizeTotal.trim())}</h2><div class="prize">${['1st','2nd','3rd'].map((p,i)=>b.prizeSplit[i]?`<span>${p}</span><b>${fmt(b.prizeSplit[i])}</b>`:'').join('')}</div></div>`}
+function liveDlg(i){const r=L.rs.find(x=>x.key===L.shown),id=L.board&&L.board.tasks[i],t=task(id);if(!t)return;
+ const s=r?r.sq[i]:null,a=amt(t);
+ openDlg(`<header>${icon(t,1.5)}<h2>${esc(t.name)}</h2><button data-close>Close</button></header><div class="body">
+<p style="margin:0">${esc(howTracked(t))}</p>
+${s?`<p style="margin:0"><span class="dot" style="display:inline-block;background:${r.color}"></span> <b>${esc(r.name)}</b>: ${s.done?(s.m&&s.m.wildcard?'done with a pet wildcard':'done'):s.pending?'ticked by hand, waiting for the host':a>1?shortNumber(s.progress)+' of '+shortNumber(a):'not done yet'}</p>
+${a>1?`<div class="meter"><span style="width:${s.progress/a*100}%"></span></div>`:''}
+${s.parts.length?`<table><thead><tr><th>Player</th><th class="n">Progress</th></tr></thead><tbody>${s.parts.map(p=>`<tr><td>${esc(p[0])}</td><td class="n">${p[1].toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>`:''}
+${s.m?`<p class="note" style="margin:0">Ticked by ${esc(s.m.by||'someone')}${num(s.m.at)?' at '+esc(fmtTime(num(s.m.at))):''}${s.m.status==='approved'?', approved by the host':''}.</p>`:''}
+<div><button id="proof" data-team="${esc(r.key)}">Show proof screenshot</button><div id="proofOut" class="note" style="margin-top:8px"></div></div>`:'<p class="note">No teams yet.</p>'}</div>`);
+ $('#dlg').dataset.live=i}
+async function showProof(team){const id=L.board.tasks[+$('#dlg').dataset.live],out=$('#proofOut');out.textContent='Loading…';
+ try{const res=await fetch(L.base+'/proofs/'+encodeURIComponent(L.id)+'/'+encodeURIComponent(team)+'/'+encodeURIComponent(lkey(id))+'.json');const o=await res.json();
+  if(!o||typeof o.jpg!=='string'||!/^[A-Za-z0-9+/=]+$/.test(o.jpg)){out.textContent='No screenshot for this square yet.';return}
+  out.innerHTML=`<img alt="Proof screenshot" style="max-width:100%;border-radius:6px;border:1px solid var(--edge)" src="data:image/jpeg;base64,${o.jpg}"><br>${esc(o.by||'')}${num(o.at)?' · '+esc(fmtTime(num(o.at))):''}`}
+ catch(e){out.textContent="Couldn't load the screenshot."}}
+function liveClick(el,d){
+ if(d.lshow){L.shown=d.lshow;render();return true}
+ if(d.lcell!=null){liveDlg(+d.lcell);return true}
+ switch(el.id){
+  case'join':joinLive($('#liveCode').value);return true;
+  case'leave':leaveLive();return true;
+  case'proof':showProof(d.team);return true;
+  case'copyLink':{const link=location.origin+location.pathname+'?join='+encodeURIComponent(L.code);navigator.clipboard.writeText(link).then(()=>{$('#linkMsg').className='msg ok';$('#linkMsg').textContent='Link copied. Post it in your clan Discord.'},()=>{$('#linkMsg').textContent=link});return true}}
+ return false}
+function boot(){let code=null;try{code=new URLSearchParams(location.search).get('join')}catch(e){}
+ if(!code)try{code=localStorage.getItem(LS_LIVE)}catch(e){}
+ src='live';if(code&&joinLive(code,true))return;render()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('button,[data-close]');if(!el)return;const d=el.dataset;
+ if(e.target===$('#modal'))return closeDlg();
+ if('close'in d)return closeDlg();
+ if(d.src){src=d.src;return render()}
+ if(d.mode){mode=d.mode;return render()}
+ if(d.show){shown=d.show;return render()}
+ if(d.cell!=null&&el.classList.contains('cell')){const i=+d.cell;return mode==='build'?pickDlg(i):playDlg(i)}
+ if(d.pick!=null)return setSquare(+$('#dlg').dataset.cell,d.pick);
+ if(d.step){const p=$('#prog');p.value=Math.max(0,Math.min(+p.max,(+p.value||0)+ +d.step));const id=S.board.tasks[+$('#dlg').dataset.cell];setMark(id,{progress:+p.value});return playDlg(+$('#dlg').dataset.cell)}
+ if(d.act){const i=+$('#dlg').dataset.cell,id=S.board.tasks[i],by=$('#by').value||undefined;
+  if(d.act==='done')setMark(id,{done:true,by,at:Date.now()});else if(d.act==='wild')setMark(id,{wildcard:true,by,at:Date.now()});else setMark(id,{done:false,wildcard:false,progress:0});return closeDlg()}
+ if(d.wc){const t=S.teams.find(x=>x.key===d.wc);t.wildcards=Math.max(0,t.wildcards+ +d.d);return touch()}
+ if(d.del){const t=S.teams.find(x=>x.key===d.del);if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Press again to remove';return}
+  S.teams=S.teams.filter(x=>x!==t);delete S.marks[t.key];if(shown===t.key)shown=S.teams[0]?.key||null;return touch()}
+ if(d.reset){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Press again to reset';return}S.marks[d.reset]={};return touch()}
+ switch(el.id){
+  case'addTeam':{const used=new Set(S.teams.map(t=>t.color));const key='t'+Date.now().toString(36);S.teams.push({key,name:'Team '+(S.teams.length+1),color:COLORS.find(c=>!used.has(c))||COLORS[0],members:[],wildcards:0});S.marks[key]={};shown=shown||key;return touch()}
+  case'fill':{const cat=$('#fillCat').value;const on=new Set(S.board.tasks);const pool=TASKS.filter(t=>(!cat||t.category===cat)&&!on.has(t.id));
+   for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}
+   S.board.tasks=S.board.tasks.map(id=>id||(pool.pop()?.id??''));return touch()}
+  case'clear':if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Press again to clear';return}S.board.tasks=S.board.tasks.map(()=>'');return touch();
+  case'copy':{const c=$('#code').value;navigator.clipboard.writeText(c).then(()=>{$('#copyMsg').className='msg ok';$('#copyMsg').textContent='Copied.'},()=>{$('#code').select();$('#copyMsg').className='msg';$('#copyMsg').textContent='Press Ctrl+C to copy.'});return}
+  case'import':{try{const b=parseCode($('#imp').value);S.board=b;touch();$('#impMsg').className='msg ok';$('#impMsg').textContent='Opened "'+b.name+'".'}catch(err){$('#impMsg').className='msg err';$('#impMsg').textContent=err.message}return}
+  case'cAdd':{const k=$('#cKind').value,w=$('#cWhat').value,n=Math.floor(+$('#cN').value);const b=k==='XP'?null:boss(w);
+   const id=k==='XP'?'custom|XP|'+w+'|'+n:'custom|'+k+'|'+(b&&b.kcName)+'|'+n;if(!(n>=1)||!task(id)){$('#cMsg').textContent='Enter a number of 1 or more.';return}
+   if(S.board.tasks.includes(id)){$('#cMsg').textContent='That task is already on the board.';return}return setSquare(+$('#dlg').dataset.cell,id)}
+  default:if(liveClick(el,d))return}});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='q'){pickQ=el.value;return list()}
+ const tm=el.closest('[data-team]');if(tm&&el.dataset.tf){const t=S.teams.find(x=>x.key===tm.dataset.team);if(el.dataset.tf==='members')t.members=el.value.split(',').map(s=>s.trim()).filter(Boolean);else t[el.dataset.tf]=el.value;return soft()}
+ if(el.dataset.split!=null){S.board.prizeSplit[+el.dataset.split]=el.value.trim();return soft()}
+ if(el.id==='bName'){S.board.name=el.value||'OSRS Outcasts Bingo';return soft()}
+ if(el.id==='pTotal'){S.board.prizeTotal=el.value.trim();return soft()}});
+let softT=null;function soft(){S.sample=false;clearTimeout(softT);softT=setTimeout(()=>{const a=document.activeElement,id=a&&a.id,sel=a&&a.selectionStart,key=a&&a.closest('[data-team]')?.dataset.team,tf=a&&a.dataset.tf;touch();
+ const f=id?document.getElementById(id):key?document.querySelector(`[data-team="${CSS.escape(key)}"] [data-tf="${tf}"]`):null;if(f){f.focus();try{f.setSelectionRange(sel,sel)}catch(e){}}},700)}
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='cat'){pickCat=el.value;return list()}if(el.id==='cKind')return custOpts();
+ if(el.id==='bSize'){resize(S.board,+el.value);return touch()}
+ if(el.id==='bStart'||el.id==='bEnd'){const v=el.value?new Date(el.value).getTime():0;S.board[el.id==='bStart'?'startMillis':'endMillis']=v||0;return touch()}
+ if(el.id==='pKind'){S.board.prizeKind=el.value;return touch()}if(el.id==='pet'){S.board.petWildcards=el.checked;return touch()}
+ if(el.id==='prog'){const i=+$('#dlg').dataset.cell;setMark(S.board.tasks[i],{progress:Math.max(0,Math.min(+el.max,Math.floor(+el.value)||0))});return playDlg(i)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('open'))closeDlg()});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDlg()});
+setInterval(()=>{const c=$('#clock');if(c&&(src==='local'||L.board))c.innerHTML=src==='live'?clock(L.board):clock()},1000);
+boot();
+}
+</script>
+</body></html>
